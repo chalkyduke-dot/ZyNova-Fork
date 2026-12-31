@@ -2,14 +2,18 @@
 
 ## 1. Which APK
 
-Every release ships one universal APK:
+Every release ships a universal APK plus per-ABI packages; the website and README only link the universal one:
 
 | File | Devices | Notes |
 |---|---|---|
-| `ZyNova-<version>.apk` | All Android devices | Universal: arm64-v8a / armeabi-v7a / x86 / x86_64 |
+| `ZyNova-<version>.apk` | All Android devices | Universal (all ABIs); pick this if unsure |
+| `ZyNova-<version>-arm64-v8a.apk` | 64-bit ARM phones/tablets | Smaller; most modern devices |
+| `ZyNova-<version>-armeabi-v7a.apk` | 32-bit ARM devices | |
+| `ZyNova-<version>-x86_64.apk` | 64-bit x86 emulators/tablets | |
+| `ZyNova-<version>-x86.apk` | 32-bit x86 devices | |
 
-The old `-arm64-v8a` slim build has been dropped; the universal build has the full feature set on arm64 phones too.
-The experimental LTW renderer only ships arm64 libraries, so it never shows up on 32-bit / x86 devices.
+Per-ABI packages are only in the Release assets, with the same features as the universal build.
+LTW-Turbo, Krypton Wrapper and MobileGL only ship arm64 libraries, so it never shows up on 32-bit / x86 devices.
 
 ## 2. Install
 
@@ -21,7 +25,7 @@ The experimental LTW renderer only ships arm64 libraries, so it never shows up o
 
 1. Choose language and theme (Settings → Basics).
 2. Open the Download page, pick a Minecraft version and loader, and install the game.
-3. Check Settings → Renderers: keep "Auto" unless you hit graphics problems.
+3. Check Settings → Renderer: keep the default MobileGlues unless you hit graphics problems.
 4. Sign in on the Accounts page (Microsoft / offline / third-party).
 5. Go back home, pick the instance and start it.
 

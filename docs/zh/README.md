@@ -1,6 +1,10 @@
 # ZyNova 文档中心
 
 用户向的说明、常见问题、故障排查与维护约定都在这里；根目录 `README.md` 只负责介绍与下载。
+官网：[https://zzy89216-gif.github.io/ZyNova/](https://zzy89216-gif.github.io/ZyNova/)
+
+> **三处同步（维护者 2026-12-27 定）**：官网、GitHub 文档、GitHub 仓库三处必须全部同步更新到最新，不许只改一处。官网文档在构建时直接读取仓库源文件生成（`website/src/docs/data.ts`），改文档只改源文件、推送后官网自动跟上；新增用户可见文档必须同时登记索引并确认官网站内能读到。
+
 English: [docs/en/README.md](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/en/README.md)
 
 ## 先读这几篇
@@ -9,7 +13,7 @@ English: [docs/en/README.md](https://github.com/zzy89216-gif/ZyNova/blob/main/do
 |---|---|
 | 第一次用 | [选哪个 APK](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/choose-apk.md) · [安装与首次启动](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/install.md) |
 | 装游戏 / 装模组 | [安装游戏本体](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/install-game.md) · [安装模组](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/install-mod.md) |
-| 联机 | [陶瓦联机（P2P）](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/terracotta.md) · [樱花内网穿透（联机）](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/frp.md) |
+| 联机 | [陶瓦联机（P2P）](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/terracotta.md) · [PCL 联机（实验性）](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/pcl.md) · [红石联机（实验性）](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/hongshi.md) · [樱花内网穿透（联机）](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/frp.md) |
 | AI 助手 | [AI Agent](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/ai-agent.md) · [AI 能做什么](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/ai-tools.md) |
 | 出问题 | [故障排查](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/troubleshooting.md) · [常见问题速查](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/faq.md) |
 
@@ -52,7 +56,7 @@ English: [docs/en/README.md](https://github.com/zzy89216-gif/ZyNova/blob/main/do
 | [自动渲染器](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/renderer-auto.md) |
 | [MobileGlues](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/mobileglues.md) |
 | [GL4ES](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/gl4es.md) |
-| [LTW（实验性）](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/ltw.md) |
+| [LTW-Turbo（实验性）](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/ltw.md) |
 | [渲染器插件](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/renderer-plugins.md) |
 | [Vulkan 驱动](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/vulkan-driver.md) |
 
@@ -97,6 +101,8 @@ English: [docs/en/README.md](https://github.com/zzy89216-gif/ZyNova/blob/main/do
 |---|
 | [樱花内网穿透（联机）](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/frp.md) |
 | [陶瓦联机（P2P）](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/terracotta.md) |
+| [PCL 联机（实验性）](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/pcl.md) |
+| [红石联机（实验性）](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/hongshi.md) |
 
 ### 下载与网络
 
@@ -129,7 +135,11 @@ English: [docs/en/README.md](https://github.com/zzy89216-gif/ZyNova/blob/main/do
 | [手柄](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/controls-gamepad.md) |
 | [主题与外观](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/theme.md) |
 | [玻璃材质](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/glass.md) |
-| [自定义主页](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/custom-home.md) |
+| [APK 插件用 JSON 写首界面布局（实验性）](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/custom-home.md) |
+| [APK 插件内嵌 Python 生成首界面（实验性）](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/custom-home-python.md) |
+| [插件（实验性，扩展 APP）](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/plugin.md) |
+| [APK 插件开发完整教程（实验性）](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/plugin-development.md) |
+| [公告通知（28.7.10 测试版起，实验性）](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/announcement.md) |
 | [语言](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/language.md) |
 | [任务面板](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/task-panel.md) |
 
@@ -151,6 +161,7 @@ English: [docs/en/README.md](https://github.com/zzy89216-gif/ZyNova/blob/main/do
 | [本地构建](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/build-local.md) |
 | [CI 构建](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/build-ci.md) |
 | [发布 Release](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/release.md) |
+| [历史版本与版本分支](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/version-history.md) |
 | [议题模板](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/issue-templates.md) |
 
 ### 其他

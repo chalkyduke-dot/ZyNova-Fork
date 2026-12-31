@@ -708,7 +708,6 @@
     <string name="saves_manage_save_name">월드 이름</string>
     <string name="saves_manage_backup">월드 백업</string>
     <string name="generic_edit">편집</string>
-    <string name="page_title_home_page_editor">홈페이지 에디터</string>
     <string name="error_bad_request">(%s) 서버가 요청을 이해하지 못했습니다</string>
     <string name="error_forbidden">(%s) 이 리소스에 접근할 수 있는 권한이 없습니다</string>
     <string name="error_too_many_requests">(%s) 나중에 다시 시도해 주세요</string>
@@ -717,7 +716,6 @@
     <string name="download_category_by_id">ID로 검색</string>
     <string name="download_assets_id_not_found">프로젝트를 찾을 수 없습니다!</string>
     <string name="game_vulkan_check_version">Vulkan 버전: %s</string>
-    <string name="game_vulkan_check_turnip">Turnip 사용: %s</string>
     <string name="game_vulkan_check_missing_extensions">누락된 확장:</string>
     <string name="game_vulkan_check_missing_features">누락된 기능:</string>
     <string name="game_vulkan_check_unsupp">현재 기기는 Minecraft 26.4 Snapshot 1 이상을 Vulkan으로 실행하는 것을 지원하지 않습니다</string>
@@ -948,8 +946,6 @@
     <string name="control_manage_create_new_author">레이아웃 저자</string>
     <string name="control_manage_create_new_name">레이아웃 이름</string>
     <string name="control_manage_create_new">만들기</string>
-    <string name="settings_launcher_home_page_url">홈페이지 다운로드 링크:</string>
-    <string name="settings_launcher_home_page_type_local_gen_doc">문서 생성</string>
     <string name="settings_launcher_home_page_title">홈페이지</string>
     <string name="settings_launcher_background_title">런처 배경</string>
     <string name="settings_launcher_mirror_mirror_first">미러 소스 선호</string>
@@ -1096,6 +1092,7 @@
     <string name="onboarding_next">다음</string>
     <string name="onboarding_prev">이전</string>
     <string name="onboarding_finish_docs">모두 읽음 — 연령대 선택</string>
+    <string name="onboarding_finish_docs_reconfirm">모두 읽음 — 동의하고 계속</string>
     <string name="onboarding_age_under18">만 18세 미만</string>
     <string name="onboarding_age_adult">만 18세 이상</string>
     <string name="onboarding_age_note">정확히 답해 주세요. 법이 요구하는 지역에서는 연령에 따라 플레이 가능 시간이 달라집니다.</string>
@@ -1135,4 +1132,7 @@
     <string name="home_feed_manage_add">추가</string>
     <!-- 28.3.2：渲染器详细参数标题（四个渲染器） -->
     <string name="settings_advanced_renderer_title">렌더러 세부 정보(렌더러 4종 모두)</string>
+    <string name="settings_advanced_mod_title">모드 및 필수 API</string>
+    <string name="settings_mod_api_lock_title">모드 API 잠금</string>
+    <string name="settings_mod_api_lock_summary">켜면 Fabric / Quilt / Legacy Fabric 선택 시 해당 필수 API가 자동으로 추가되며, 모드 관리에서 개별 삭제·비활성화할 수 없습니다. 끄면 자동 추가와 수동 설치 차단이 모두 해제되어 필수 API가 일반 모드처럼 처리되며, 설치 여부는 직접 결정할 수 있습니다.</string>
 </resources>

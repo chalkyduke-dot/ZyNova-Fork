@@ -1,11 +1,13 @@
 # Auto renderer
 
-- Behaviour: on every launch it picks a renderer by "can this device run it → preference order → Minecraft version compatibility".
-- Preference order: **MobileGlues → GL4ES → Ironized Zink**.
-  - MobileGlues: requires OpenGL ES 3.2 or newer; skipped automatically otherwise.
-  - GL4ES: preferred whenever the game version is in its range (the safest choice on old devices).
-  - Ironized Zink: requires a working Vulkan driver; mainly covers versions newer than 1.21.4.
-- It only checks "can it run", never benchmarks performance, and never writes back to your settings — each instance keeps its own configuration.
-- If nothing matches (e.g. a version outside every candidate's range), it falls back to the first version-compatible renderer and logs a warning instead of failing the launch.
-- LTW is experimental and excluded from auto selection.
-- To see what the last launch used, check the description under "Auto" in Settings → Renderer, or look for `Auto renderer picked ...` in the log.
+The "Auto" renderer has been removed. Users who had Auto selected are migrated to
+MobileGlues on upgrade, for both global and per-version configuration, but that is
+only the default choice: every launch checks both Minecraft version compatibility
+and device capability (GLES version, Vulkan availability). If the selected renderer
+cannot run — for example MobileGlues on Minecraft 26.3 and later, below 1.17, or
+on a device with GLES under 3.2 — launch falls back automatically to a renderer
+that can run, in the order Krypton Wrapper → Ironized Zink → GL4ES → MobileGlues,
+with experimental renderers only as a last resort. The fallback affects only that
+launch, never rewrites your settings, and never blocks startup; pre-launch check
+failures show an error message instead of crashing. See the
+[renderer overview](renderers-overview.md) for guidance.

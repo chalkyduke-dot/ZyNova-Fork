@@ -54,12 +54,12 @@
     <string name="generic_follow_system">跟隨系統</string>
     <string name="generic_edit">編輯</string>
     <string name="generic_view">檢視</string>
+    <string name="generic_plugin">外掛</string>
     <!--  页面标题  -->
     <string name="page_title_version_list">版本列表</string>
     <string name="page_title_version_manage">管理版本</string>
     <string name="page_title_account_list">帳號列表</string>
     <string name="page_title_select_files">選擇路徑</string>
-    <string name="page_title_home_page_editor">主頁編輯器</string>
     <!--  資料  -->
     <string name="files_browse_folder">瀏覽資料夾</string>
     <string name="files_importing">正在匯入檔案</string>
@@ -139,6 +139,7 @@
     <string name="notification_data_jvm_service_name">前景安裝服務</string>
     <string name="notification_data_jvm_service_running">正在透過前景服務安裝遊戲中</string>
     <string name="notification_data_terracotta_message">在多人連線的過程中，啟動器會使用前台服務來顯示當前連線狀態，因此需要您開啟通知權限。</string>
+    <string name="terracotta_permission_vpn">無法建立 VPN 連線，請授予 VPN 權限後重試。</string>
     <string name="notification_jvm_running_name">JVM 保活服務</string>
     <!--  麥克風  -->
     <string name="microphone_check_title">檢查麥克風輸入</string>
@@ -369,6 +370,7 @@
     <string name="game_loading">遊戲正在執行，等待遊戲畫面出現中</string>
     <string name="game_loading_version_name">遊戲版本：%s</string>
     <string name="game_loading_version_info">遊戲資訊：%s</string>
+    <string name="game_loading_renderer">渲染器：%s</string>
     <string name="game_menu_title">遊戲選單</string>
     <string name="game_menu_option_force_close_text">強制關閉正在執行的遊戲可能會導致存檔損壞或設定無法儲存，除非特殊情況請避免此操作。</string>
     <string name="game_menu_option_switch_log">日誌輸出</string>
@@ -392,15 +394,14 @@
     <string name="game_menu_option_controls_opacity">控制佈局不透明度</string>
     <string name="game_saponsorship_finished_game">啟動器已成功執行遊戲 %s 次！如果您覺得好用，可以考慮贊助支持作者喔！qwq</string>
     <string name="game_vulkan_check_title">Vulkan 檢測</string>
-    <string name="game_vulkan_check_text">檢查您的裝置是否支援使用 Vulkan 執行 Minecraft 26.4 Snapshot 1，結果僅供參考</string>
+    <string name="game_vulkan_check_text">檢查您的裝置是否支援使用 Vulkan 執行 Minecraft 26.2+，結果僅供參考</string>
     <string name="game_vulkan_check_version">Vulkan 版本：%s</string>
-    <string name="game_vulkan_check_turnip">使用 Turnip：%s</string>
     <string name="game_vulkan_check_extensions">依賴的擴充功能：</string>
     <string name="game_vulkan_check_missing_extensions">缺少的擴充功能：</string>
     <string name="game_vulkan_check_features">依賴的功能：</string>
     <string name="game_vulkan_check_missing_features">缺少的功能：</string>
-    <string name="game_vulkan_check_unsupp">您的裝置不支援使用 Vulkan 執行 Minecraft 26.4 Snapshot 1</string>
-    <string name="game_vulkan_check_supp">您的裝置可以使用 Vulkan 執行 Minecraft 26.4 Snapshot 1</string>
+    <string name="game_vulkan_check_unsupp">您的裝置不支援使用 Vulkan 執行 Minecraft 26.2+</string>
+    <string name="game_vulkan_check_supp">您的裝置可以使用 Vulkan 執行 Minecraft 26.2+</string>
     <!--  渲染器  -->
     <string name="renderer_version_support">MC 版本支援：</string>
     <string name="renderer_version_unsupported_warning">目前渲染器 %s 不支援此遊戲版本，繼續使用可能導致渲染錯誤或遊戲崩潰！您確定要忽略風險並繼續嗎？</string>
@@ -433,6 +434,9 @@
     <string name="account_add_new_account">新增帳號</string>
     <string name="account_label_username">填寫使用者名稱</string>
     <string name="account_label_server_url">填寫伺服器位址</string>
+    <string name="insecure_http_auth_warning">http 明文位址：登入密碼與權杖會以明文傳送，同一網路下可被竊聽。優先使用 https 位址；僅在你信任該伺服器與目前網路時繼續。</string>
+    <string name="insecure_http_ai_warning">http 明文位址：API Key 會以明文傳送（Bearer），同一網路下可被竊聽盜用。優先使用 https 轉送位址。</string>
+    <string name="insecure_http_download_warning">http 明文位址：內容可被中間人竄改（清單/鏡像被餵假資料）。優先使用 https。</string>
     <string name="account_label_email">填寫電子郵件或使用者名稱</string>
     <string name="account_label_password">填寫密碼</string>
     <string name="account_change_skin">更換皮膚</string>
@@ -531,6 +535,10 @@
     <string name="cape_name_zombie_horse">殭屍馬披風</string>
     <string name="cape_name_builder">建造者披風</string>
     <string name="cape_name_crafter">工匠披風</string>
+    <string name="cape_name_twisted">扭曲披風</string>
+    <string name="cape_name_hero">英雄披風</string>
+    <string name="cape_name_aurora">極光披風</string>
+    <string name="cape_name_snow_golem">雪人披風</string>
     <!--  檔案管理  -->
     <string name="files_back_to_parent">返回上一層</string>
     <string name="files_create_dir">建立目錄</string>
@@ -1060,14 +1068,6 @@
     <string name="settings_launcher_festivals_effects_summary">在特定時間期間顯示持續型彩蛋效果</string>
     <string name="settings_launcher_home_page_title">主頁</string>
     <string name="settings_launcher_home_page_type_blank">空白</string>
-    <string name="settings_launcher_home_page_type_local">從本機載入</string>
-    <string name="settings_launcher_home_page_type_url">從網路載入</string>
-    <string name="settings_launcher_home_page_type_local_tip">編輯啟動器本機的主頁檔案，啟動器使用經過擴充的 Markdown 語法描述主頁，編輯完成後，點擊重新整理以重新載入主頁</string>
-    <string name="settings_launcher_home_page_type_local_gen_doc">生成官方主頁文件</string>
-    <string name="settings_launcher_home_page_type_local_gen_doc_exists">目前已存在主頁檔案，你確定要將已有的主頁覆蓋掉，並重新生成官方文件主頁嗎？</string>
-    <string name="settings_launcher_home_page_type_url_tip">從指定的連結獲取啟動器主頁檔案並快取，定時重新整理以重新載入主頁</string>
-    <string name="settings_launcher_home_page_type_warning">自訂主頁屬於第三方內容，啟動器不對其內容做任何擔保，請謹慎接收不熟悉的主頁！</string>
-    <string name="settings_launcher_home_page_url">主頁下載連結：</string>
     <string name="settings_launcher_home_page_loading">載入主頁中</string>
     <string name="just_now">現在</string>
     <string name="minutes_ago">%d 分鐘前</string>
@@ -1476,6 +1476,7 @@
     <string name="ai_error_no_api_key">還沒有設定 %1$s 的 API Key，請點右上角進入 AI 設定。</string>
     <string name="ai_error_no_model">還沒有選擇模型，請點右上角進入 AI 設定並取得模型清單。</string>
     <string name="ai_error_runaway">偵測到「%1$s」被用完全相同的參數重複呼叫 %2$d 次，判斷已陷入無限迴圈，已停止。請換一種方式描述需求，或手動檢查一下。</string>
+    <string name="ai_error_step_limit">已達到本次任務的工具呼叫輪數上限（%1$d 輪），已停止。請確認是否繼續，或把任務拆小一點再試。</string>
     <string name="ai_error_conversation_missing">這段對話已經不存在了。</string>
     <string name="ai_error_unknown">未知錯誤</string>
     <string name="ai_error_no_tool">沒有名為 `%1$s` 的工具。可用工具請參考系統提示中的清單。</string>
@@ -1557,6 +1558,7 @@
     <string name="game_vulkan_check_device">裝置：%s</string>
     <string name="game_vulkan_check_driver">Vulkan 驅動：%s</string>
     <string name="game_vulkan_check_driver_system">系統驅動</string>
+    <string name="game_vulkan_check_driver_fallback">所選驅動 %s 未生效</string>
     <string name="game_vulkan_check_required_api">要求的 Vulkan API：%s</string>
     <string name="game_vulkan_check_reasons">原因：</string>
     <string name="game_vulkan_check_failed_reason">無法完成檢測，原因：</string>
@@ -1640,10 +1642,6 @@
     <string name="about_contact_x">官方 X（主賬號）</string>
     <string name="about_contact_email">專案郵箱</string>
     <string name="about_contact_copied">已複製到剪貼簿</string>
-    <string name="about_mascot_title">無聊的克林</string>
-    <string name="about_mascot_tag">吉祥物</string>
-    <string name="about_mascot_text">ZyNova Mascot</string>
-    <string name="about_mascot_desc">吉祥物：無聊的克林</string>
     <string name="about_launcher_unofficial_notice">ZyNova 是 ZalithLauncher2 的非官方修改版本，由 zzy 獨立維護，並非官方釋出。</string>
     <string name="about_launcher_license">許可證</string>
     <string name="about_launcher_author_zzy_title">zzy</string>
@@ -1729,7 +1727,6 @@
     <string name="settings_advanced_java_entry_summary">安裝或切換 Java 執行環境。</string>
     <string name="settings_advanced_control_entry_summary">改滑鼠、手勢、陀螺儀和靈敏度。</string>
     <string name="settings_advanced_gamepad_entry_summary">手柄按鍵對映、搖桿和死區。</string>
-    <string name="settings_advanced_control_manage_entry_summary">管理按鍵佈局檔案，可以匯入匯出。</string>
     <string name="settings_game_entries_title">更多遊戲設定</string>
     <string name="settings_game_java_entry_summary">安裝、匯入或刪除 Java 執行環境。</string>
     <string name="settings_game_control_entry_summary">滑鼠、手勢、陀螺儀。</string>
@@ -1932,11 +1929,11 @@
     <string name="main_return_to_game">返回遊戲</string>
     <string name="main_return_to_game_hint">遊戲仍在後臺執行</string>
     <string name="about_compliance_title">開源與合規</string>
-    <string name="about_compliance_summary">本應用是開源軟體，按 GPL-3.0 分發；隨包內建的第三方元件各自適用其許可證，下面逐項可查。</string>
+    <string name="about_compliance_summary">本應用是開源軟體，按 GPL-3.0 + 第七条附加条款分發：修改版本不得使用 “zynovalauncher”/“ZNL” 及相近混淆名稱，須在啟動頁面或主介面明顯標註“是zynova非官方修改版”。隨包內建的第三方元件各自適用其許可證，下面逐項可查。</string>
     <string name="about_compliance_version">版本 %1$s（%2$d） · 包名 %3$s</string>
     <string name="about_compliance_source">檢視原始碼</string>
     <string name="about_compliance_notices">第三方宣告</string>
-    <string name="about_compliance_license_text">GPL-3.0 全文</string>
+    <string name="about_compliance_license_text">GPL-3.0 + 附加条款全文</string>
     <string name="about_compliance_agpl">⚠️ 內建的陶瓦聯機（Terracotta）按 AGPL-3.0 分發，二進位制未做修改。AGPL 比 GPL 更嚴格：如果你修改它並再分發，需要公開對應原始碼。</string>
     <string name="about_compliance_agpl_source">Terracotta 原始碼</string>
     <string name="frp_edit_name_locked">官方介面不支援改名，需要改名請刪除後重建</string>
@@ -1970,6 +1967,7 @@
     <string name="onboarding_next">下一步</string>
     <string name="onboarding_prev">上一份</string>
     <string name="onboarding_finish_docs">已讀完全部，去選擇年齡</string>
+    <string name="onboarding_finish_docs_reconfirm">已讀完全部，同意並繼續</string>
     <string name="onboarding_age_under18">未滿 18 週歲</string>
     <string name="onboarding_age_adult">已滿 18 週歲</string>
     <string name="onboarding_age_note">請如實填寫。在法律有要求的地區，年齡會影響你可遊玩的時間。</string>
@@ -2001,4 +1999,7 @@
     <string name="home_feed_manage_drag_hint">拖曳以排序</string>
     <string name="home_feed_manage_remove">刪除</string>
     <string name="home_feed_manage_add">新增</string>
+    <string name="settings_advanced_mod_title">模組與前置 API</string>
+    <string name="settings_mod_api_lock_title">模組 API 鎖死</string>
+    <string name="settings_mod_api_lock_summary">開啟時，選擇 Fabric / Quilt / Legacy Fabric 會自動補齊對應的前置 API，模組管理裡也不能單獨刪除或停用。關閉後不再自動補齊，也不會攔截手動安裝；前置 API 當作一般模組處理，裝不裝由你自己決定。</string>
 </resources>

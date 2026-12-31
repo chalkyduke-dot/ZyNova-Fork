@@ -1,6 +1,10 @@
 # ZyNova Documentation
 
 User-facing guides, FAQ, troubleshooting, and maintenance notes.
+Website: <https://zzy89216-gif.github.io/ZyNova/>
+
+> **Three-way sync (maintainer rule, 2026-12-27)**: the website, the GitHub docs and the GitHub repository must all stay updated to the latest — never update only one. Site docs are generated at build time from the repo source files (`website/src/docs/data.ts`); edit the source, push, and the site follows. New user-visible docs must be registered in the index and readable on-site.
+
 Chinese: [docs/zh/README.md](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/README.md).
 
 ## Start here
@@ -9,7 +13,7 @@ Chinese: [docs/zh/README.md](https://github.com/zzy89216-gif/ZyNova/blob/main/do
 |---|---|
 | First time | [Which APK to download](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/en/choose-apk.md) · [Installation and first launch](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/en/install.md) |
 | Game / mods | [Installing the game](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/en/install-game.md) · [Installing mods](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/en/install-mod.md) |
-| Multiplayer | [Terracotta multiplayer (P2P)](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/en/terracotta.md) · [SakuraFrp (playing over the internet)](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/en/frp.md) |
+| Multiplayer | [Terracotta multiplayer (P2P)](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/en/terracotta.md) · [PCL multiplayer (experimental)](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/en/pcl.md) · [Hongshi multiplayer (experimental)](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/en/hongshi.md) · [SakuraFrp (playing over the internet)](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/en/frp.md) |
 | AI assistant | [AI Agent](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/en/ai-agent.md) · [What the AI can do](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/en/ai-tools.md) |
 | Troubleshooting | [Troubleshooting](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/en/troubleshooting.md) · [FAQ](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/en/faq.md) |
 
@@ -52,7 +56,7 @@ Chinese: [docs/zh/README.md](https://github.com/zzy89216-gif/ZyNova/blob/main/do
 | [Auto renderer](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/en/renderer-auto.md) |
 | [MobileGlues](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/en/mobileglues.md) |
 | [GL4ES](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/en/gl4es.md) |
-| [LTW (experimental)](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/en/ltw.md) |
+| [LTW-Turbo (experimental)](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/en/ltw.md) |
 | [Renderer plugins](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/en/renderer-plugins.md) |
 | [Vulkan drivers](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/en/vulkan-driver.md) |
 
@@ -97,6 +101,8 @@ Chinese: [docs/zh/README.md](https://github.com/zzy89216-gif/ZyNova/blob/main/do
 |---|
 | [SakuraFrp (playing over the internet)](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/en/frp.md) |
 | [Terracotta multiplayer (P2P)](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/en/terracotta.md) |
+| [PCL multiplayer (experimental)](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/en/pcl.md) |
+| [Hongshi multiplayer (experimental)](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/en/hongshi.md) |
 
 ### Downloads and network
 
@@ -129,7 +135,11 @@ Chinese: [docs/zh/README.md](https://github.com/zzy89216-gif/ZyNova/blob/main/do
 | [Gamepad](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/en/controls-gamepad.md) |
 | [Theme and appearance](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/en/theme.md) |
 | [Glass material](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/en/glass.md) |
-| [Custom home page](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/en/custom-home.md) |
+| [Home-screen layout in JSON for APK plugins (experimental)](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/en/custom-home.md) |
+| [Embedded Python home screen in APK plugins (experimental)](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/en/custom-home-python.md) |
+| [Plugins (experimental, extension apps)](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/en/plugin.md) |
+| [APK plugin development guide (experimental)](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/en/plugin-development.md) |
+| [Announcements (since 28.7.10 beta, experimental)](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/en/announcement.md) |
 | [Language](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/en/language.md) |
 | [Task panel](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/en/task-panel.md) |
 
@@ -151,6 +161,7 @@ Chinese: [docs/zh/README.md](https://github.com/zzy89216-gif/ZyNova/blob/main/do
 | [Local build](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/en/build-local.md) |
 | [CI build](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/en/build-ci.md) |
 | [Publishing a release](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/en/release.md) |
+| [Version history and release branches](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/en/version-history.md) |
 | [Issue templates](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/en/issue-templates.md) |
 
 ### Other

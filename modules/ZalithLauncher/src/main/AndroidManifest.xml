@@ -9,8 +9,12 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <!-- 旧版存储权限只在 Android 10 及以下申请（11+ 走 MANAGE_EXTERNAL_STORAGE），
+         加 maxSdkVersion 避免在新系统上声明用不到的权限（低危汇总权限面清理） -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
     <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
         tools:ignore="ScopedStorage" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
@@ -27,6 +31,13 @@
 
     <!-- 樱花内网穿透：引导用户把启动器加入电池优化白名单，避免息屏后 frpc 被杀 -->
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+    <!-- 插件工坊：下载插件 APK 后调系统安装器（用户在系统界面确认，启用仍需警告+锁屏验密） -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <!-- 插件管理：点「卸载」调系统卸载确认框。没声明这个权限时，
+         ACTION_DELETE 在新系统上会被静默拦截，点了没反应（28.7.8 真机反馈） -->
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
 
     <application
         android:name=".ZLApplication"
@@ -49,6 +60,14 @@
         android:allowNativeHeapPointerTagging="false"
         tools:targetApi="33"
         tools:ignore="DiscouragedApi">
+        <!-- Android 12+ 标准游戏模式：声明支持性能 / 省电模式，方便系统正确分类和调度 -->
+        <meta-data
+            android:name="android.game_mode_config"
+            android:resource="@xml/game_mode_config" />
+        <!-- vivo / iQOO 游戏识别辅助标记；旧系统仍需在游戏魔盒中手动加入 -->
+        <meta-data
+            android:name="com.vivo.game.app"
+            android:value="true" />
         <activity
             android:name=".ui.activities.SplashActivity"
             android:launchMode="singleTop"
@@ -79,12 +98,35 @@
                 <action android:name="android.intent.action.VIEW"/>
                 <data android:scheme="file"/>
                 <data android:scheme="content"/>
-                <data android:mimeType="application/*"/>
+                <!--
+                    只收整合包真正会用到的 MIME。
+                    以前写 application/* 会把「打开方式 / 分享」里所有二进制文件都列成「导入整合包」，
+                    包括 APK、PDF 等，用户误点后启动器被拉起、导入失败。
+                -->
+                <data android:mimeType="application/zip"/>
+                <data android:mimeType="application/x-zip-compressed"/>
+                <data android:mimeType="application/x-zip"/>
+                <data android:mimeType="application/octet-stream"/>
             </intent-filter>
             <intent-filter>
                 <category android:name="android.intent.category.DEFAULT"/>
                 <action android:name="android.intent.action.SEND"/>
-                <data android:mimeType="application/*"/>
+                <data android:mimeType="application/zip"/>
+                <data android:mimeType="application/x-zip-compressed"/>
+                <data android:mimeType="application/x-zip"/>
+                <data android:mimeType="application/octet-stream"/>
+            </intent-filter>
+            <!--
+                文件管理器给出的 MIME 经常不是 zip 系列（octet-stream 或 */*），靠扩展名兜住 .mrpack。
+                SEND 没有 path 数据，所以只有 VIEW 需要 pathPattern。
+            -->
+            <intent-filter>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <action android:name="android.intent.action.VIEW"/>
+                <data android:scheme="file"/>
+                <data android:scheme="content"/>
+                <data android:host="*"/>
+                <data android:pathPattern=".*\\.mrpack"/>
             </intent-filter>
         </activity-alias>
 
@@ -127,6 +169,11 @@
             android:process=":game"
             android:launchMode="standard"
             android:screenOrientation="sensorLandscape" />
+        <activity
+            android:name=".ui.activities.PiracyWarningActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:theme="@style/AppTheme.ZalithLauncher" />
         <activity android:name=".ui.activities.ErrorActivity"
             android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout|keyboard|navigation"
             android:screenOrientation="sensorLandscape" />
@@ -235,6 +282,14 @@
         <package android:name="net.kdt.pojavlaunch.ffmpeg"/>
         <intent>
             <action android:name="android.intent.action.MAIN" />
+        </intent>
+        <!-- 插件发现：声明了此 action 的独立 APK Service 会被识别为 ZyNova 插件（独立进程） -->
+        <intent>
+            <action android:name="com.zynova.plugin.EXTENSION" />
+        </intent>
+        <!-- 插件全屏页面发现 -->
+        <intent>
+            <action android:name="com.zynova.plugin.EXTENSION_PAGE" />
         </intent>
     </queries>
 </manifest>

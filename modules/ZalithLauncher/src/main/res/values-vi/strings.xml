@@ -1008,7 +1008,6 @@
     <string name="account_local_uuid_tip_4">Dành cho người rành, không cần chỉnh.</string>
     <string name="generic_edit">Sửa</string>
     <string name="generic_view">Xem</string>
-    <string name="page_title_home_page_editor">Sửa trang chủ</string>
     <string name="crash_link_share_uploading">Đang tải nhật ký lên %s</string>
     <string name="crash_link_share_failed">Tải lên thất bại</string>
     <string name="notification_jvm_running_name">Dịch vụ giữ JVM</string>
@@ -1019,7 +1018,6 @@
     <string name="download_install_warning_mobile_data">Đang dùng mạng di động, tốn data đó.</string>
     <string name="game_vulkan_check_title">Kiểm tra Vulkan</string>
     <string name="game_vulkan_check_version">Vulkan: %s</string>
-    <string name="game_vulkan_check_turnip">Dùng Turnip: %s</string>
     <string name="game_vulkan_check_unsupp">Thiết bị không hỗ trợ Vulkan chạy MC 26.4 Snapshot 1</string>
     <string name="game_vulkan_check_supp">Thiết bị có thể dùng Vulkan chạy MC 26.4 Snapshot 1</string>
     <string name="account_label_server_url">URL server</string>
@@ -1164,14 +1162,6 @@
     <string name="settings_launcher_festivals_effects_summary">Hiển thị hiệu ứng Easter Egg liên tục trong các khoảng thời gian cụ thể</string>
     <string name="settings_launcher_home_page_title">Trang chủ</string>
     <string name="settings_launcher_home_page_type_blank">Khoảng trắng</string>
-    <string name="settings_launcher_home_page_type_local">Tải từ máy</string>
-    <string name="settings_launcher_home_page_type_url">Tải từ URL</string>
-    <string name="settings_launcher_home_page_type_local_tip">Chỉnh sửa trang chủ của trình khởi chạy. Trình khởi chạy dùng cú pháp Markdown mở rộng để miêu tả trang chủ. Sau khi chỉnh sửa, bấm Làm mới để tải lại trang chủ</string>
-    <string name="settings_launcher_home_page_type_local_gen_doc">Tạo tài liệu</string>
-    <string name="settings_launcher_home_page_type_local_gen_doc_exists">Một tệp trang chủ đã tồn tại. Bạn có chắc muốn ghi đè trang chủ đang tồn tại và tạo lại trang chủ chính thức không?</string>
-    <string name="settings_launcher_home_page_type_url_tip">Tải tệp trang chủ launcher từ liên kết chỉ định và lưu vào bộ nhớ đệm, sau đó tự động làm mới và tải lại trang chủ định kỳ</string>
-    <string name="settings_launcher_home_page_type_warning">Trang chủ tùy chỉnh là nội dung của bên thứ ba. Launcher không đảm bảo về nội dung của chúng. Hãy cẩn trọng khi chấp nhận trang chủ lạ!</string>
-    <string name="settings_launcher_home_page_url">URL tải xuống trang chủ:</string>
     <string name="settings_launcher_home_page_loading">Đang tải trang chủ</string>
     <string name="control_manage_import">Nhập giao diện điều khiển</string>
     <string name="control_editor_layers_delete">Bạn có chắc muốn xoá giao diện điều khiển %s?</string>
@@ -1321,6 +1311,7 @@ Hãy cài thủ công, nếu không trò chơi có thể bị treo khi khởi ch
     <string name="onboarding_next">Tiếp</string>
     <string name="onboarding_prev">Trước</string>
     <string name="onboarding_finish_docs">Đã đọc hết — chọn nhóm tuổi</string>
+    <string name="onboarding_finish_docs_reconfirm">Đã đọc hết — đồng ý và tiếp tục</string>
     <string name="onboarding_age_under18">Dưới 18</string>
     <string name="onboarding_age_adult">Từ 18 trở lên</string>
     <string name="onboarding_age_note">Hãy trả lời trung thực. Ở nơi luật yêu cầu, độ tuổi ảnh hưởng tới thời gian chơi.</string>
@@ -1360,4 +1351,7 @@ Hãy cài thủ công, nếu không trò chơi có thể bị treo khi khởi ch
     <string name="home_feed_manage_add">Thêm</string>
     <!-- 28.3.2：渲染器详细参数标题（四个渲染器） -->
     <string name="settings_advanced_renderer_title">Chi tiết renderer (cả bốn renderer)</string>
+    <string name="settings_advanced_mod_title">Mod và API bắt buộc</string>
+    <string name="settings_mod_api_lock_title">Khóa API mod</string>
+    <string name="settings_mod_api_lock_summary">Bật: khi chọn Fabric, Quilt hoặc Legacy Fabric, API tương ứng sẽ được tự động thêm vào và không thể xóa hay tắt riêng trong quản lý mod. Tắt: không tự động thêm, cho phép tự cài đặt, xóa hoặc tắt; việc có cài các API này hay không do bạn quyết định.</string>
 </resources>

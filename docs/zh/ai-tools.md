@@ -15,7 +15,7 @@
 所以像「帮我把联机开起来」这种话，它可以一路做完，中途不需要你告诉它端口是多少。
 
 - **联网**：`web_search` 搜索、`fetch_webpage` 读网页正文、`search_mcmod` 查 MC 百科
-  （可选 DuckDuckGo / DeepSeek 官方搜索；设置里可关；禁止访问内网）
+  （可选多引擎网页搜索 / DeepSeek 官方搜索；设置里可关；禁止访问内网）
 
 它不会凭空获得未提供的权限。
 
@@ -24,7 +24,7 @@
 
 | 工具 | 作用 |
 |---|---|
-| `list_files` / `read_file` / `write_file` / `delete_file` / `copy_file` | App 内（游戏目录）读写；`delete_file` **直接删除、不进回收站、不可恢复** |
+| `list_files` / `read_file` / `write_file` / `delete_file` / `copy_file` | App 内（游戏目录）读写；`delete_file` 先移入 `.recycle_bin/` 再删除，可从文件管理器恢复 |
 | `public_list` / `public_read` / `public_write` / `public_mkdir` | 公有存储（如 Download；需「所有文件访问权限」） |
 | `public_move_to_recycle_bin` | 清理文件，**移动到回收站**（App 私有 `.recycle_bin/`），不会真删 |
 | `import_from_public` | 把 Download 里的 jar/整合包**复制进游戏目录** |
@@ -57,11 +57,15 @@
 
 - 开关：设置 → AI 设置 → 网络搜索 → 允许 AI 联网
 - 搜索引擎两种可选：
-  - **DuckDuckGo**（默认，免 Key）；
+  - **多引擎网页搜索**（默认，免 Key）：依次尝试 DuckDuckGo HTML、DuckDuckGo Lite、Bing、Mojeek，
+    中文关键词还会额外尝试百度；某一级被拦截、没有结果或解析失败就自动换下一级；
   - **DeepSeek 官方搜索**（要在 AI 设置里填搜索用的 Key，按成功请求计费）——
     主模型是 DeepSeek 时可以直接复用同一把 Key。
+- 多引擎网页搜索的结果开头会写明**哪个引擎命中、依次试过哪些引擎、各自的失败原因**
+  （网络异常 / 被风控拦截 / 无结果 / 解析失败 / 时间预算用尽跳过），不会只回一句「搜索失败」。
 - DeepSeek 不可用时（没配 Key、Key 无效、欠费、限流、超时、网络异常等），结果开头会**明确写出原因**，
-  并自动退回 DuckDuckGo 继续搜；整轮对话不会因此失败，AI 也不会把结果说成是 DeepSeek 搜到的。
+  并自动退回多引擎网页搜索继续搜；整轮对话不会因此失败，AI 也不会把结果说成是 DeepSeek 搜到的。
+- 所有引擎都失败时，原因会逐条列出；单点的风控拦截不再等于联网搜索整体不可用。
 - DeepSeek 返回的是长摘要；需要网页正文时，AI 会再去抓目标页面。
 - 也可以直接让 AI 自己改：说「把联网搜索换成 DeepSeek」，它会同时改好搜索引擎和搜索 Key
   （Key 留空＝复用主模型那把）；模型 / 接口地址 / Key / 联网开关这些 AI 设置同样可以交给它改。
@@ -97,3 +101,9 @@
 | 音乐 | `music_status` `music_control` |
 | 收藏 | `list_favorites` `remove_favorite` |
 | 设置 | `list_settings` `get_setting` `set_setting` `update_ai_setting` |
+
+## 改设置会先读说明
+
+`list_settings` / `get_setting` 会带上每个设置项的说明、类型与合法取值（比如内存分配按 MB、下载源 / 镜像、
+渲染器有哪些可选值），`set_setting` 遇到非法值会直接列出可用取值；实例配置字段也一样。
+所以 AI 会先查说明再改，不再猜键名和取值范围。

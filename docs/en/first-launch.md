@@ -1,5 +1,7 @@
 # First launch
 
+Every cold start first shows the opening splash: the icon appears for about 0.7 seconds, then settles for about 0.9 seconds, and can be tapped to skip. New users then complete the initial three documents and age verification, grant public-directory permission, wait for extraction, and enter the main screen.
+
 ## 0. Region check and storage permission
 
 1. **Region check**: unsupported regions get a block screen with an exit button only.
@@ -16,7 +18,7 @@ On first launch you get three documents in order. **Each one must be scrolled to
 3. Getting Started + Regions and Governing Law
 
 - **The language follows your system language; the terms follow your region.** The same document reads differently for a user in China and a user in the United States (data-protection law, regulator, age of majority, dispute venue).
-- **Upgrading does not show them again.** Re-acceptance is required only when the terms change substantively; changing the system language or time zone no longer triggers it.
+- **Upgrading does not show them again.** Re-acceptance of the three documents is required only when the terms change substantively (age verification is not repeated; the previous age group is kept); changing the system language or time zone no longer triggers it. New users complete the three documents plus age verification.
 - If your region is not supported yet, a block screen appears with an exit button and shows the detection basis (country / time zone / language).
 
 ## 2. Upgrading: data migration
@@ -31,9 +33,9 @@ launcher data into `/ZyNova/.Minecraft`:
 
 ## 3. After you are in
 
-1. Choose language and theme in Settings → Basic.
+1. Choose language and theme in Settings → Basics.
 2. Install a game version from Download.
-3. Keep Settings → Renderer on Auto. The list only shows renderers your device can actually run.
+3. Keep Settings → Renderer on the default MobileGlues unless it glitches. The list only shows renderers your device can actually run; the Vulkan driver picker is always shown under the renderer picker.
 4. Sign in from the account page.
 5. Start the instance from Home.
 

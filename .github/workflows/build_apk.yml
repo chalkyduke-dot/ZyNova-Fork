@@ -1,6 +1,6 @@
 name: Build ZyNova APK
 
-# push 到 main 时的验证编译：只出一个通用版 APK（已代码混淆）。
+# push 到 main 时的验证编译：全架构出包（通用包 + 分架构包，已代码混淆）。
 #
 # ⚠️ 只改文档的提交**不再**触发编译：每次编译约 19 分钟，改个错别字没必要等。
 #    下面 paths-ignore 里的路径一旦是本次 push 的全部改动，这个工作流就不会启动。
@@ -12,10 +12,11 @@ on:
     paths-ignore:
       - '**.md'
       - 'docs/**'
+      - 'website/**'
       - 'LICENSE'
       - 'LICENSE.*'
       - '.gitignore'
-      - '.github/ISSUE_TEMPLATE/**'
+      - '.github/**'
   workflow_dispatch:
 
 jobs:
@@ -43,7 +44,7 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      # 单测先于编译：modules/ZalithLauncher/src/test 里是纯 JVM 单测（无 Android Runtime 依赖），
+      # 单测先于编译：modules/ZyNova 与 modules/ZalithLauncher2-Modified 的 ZalithLauncher-test 里是纯 JVM 单测（无 Android Runtime 依赖），
       # 编译不过或断言失败就没必要再花十几分钟打包。
       # 模块有 universal 产品风味，单测任务按变体拆（testUniversalDebugUnitTest / testUniversalReleaseUnitTest），
       # 这里用模块级聚合任务 test，两种变体各跑一遍；测试量不大，暂不单独挑一个变体。
@@ -52,7 +53,7 @@ jobs:
           chmod +x gradlew
           ./gradlew ZalithLauncher:test --console=plain
 
-      - name: Build Release APK (universal only)
+      - name: Build Release APKs (universal + per-ABI)
         run: |
           chmod +x gradlew
           ./gradlew ZalithLauncher:assembleRelease

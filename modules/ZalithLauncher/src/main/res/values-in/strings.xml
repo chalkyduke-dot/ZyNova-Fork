@@ -1141,23 +1141,13 @@
     <string name="notification_jvm_running_name">Layanan Keep-Alive JVM</string>
     <string name="generic_edit">Edit</string>
     <string name="generic_view">Lihat</string>
-    <string name="page_title_home_page_editor">Editor Halaman Beranda</string>
     <string name="versions_overview_log">Log Proses</string>
     <string name="settings_launcher_home_page_title">Beranda</string>
     <string name="settings_launcher_home_page_type_blank">Kosong</string>
-    <string name="settings_launcher_home_page_type_local">Dari perangkat</string>
-    <string name="settings_launcher_home_page_type_url">Dari URL</string>
-    <string name="settings_launcher_home_page_type_local_tip">Edit file beranda dari perangkat di launcher. Launcher menggunakan format Markdown yang diperluas untuk beranda. Setelah selesai, klik Muat ulang untuk memperbarui beranda.</string>
-    <string name="settings_launcher_home_page_type_local_gen_doc">Buat Dokumen</string>
-    <string name="settings_launcher_home_page_type_local_gen_doc_exists">File beranda sudah ada. Yakin ingin menimpa dan membuat ulang beranda dokumentasi resmi?</string>
-    <string name="settings_launcher_home_page_type_url_tip">Ambil file beranda launcher dari tautan yang ditentukan dan simpan di cache, lalu perbarui dan muat ulang beranda secara berkala</string>
-    <string name="settings_launcher_home_page_type_warning">Beranda kustom adalah konten pihak ketiga. Launcher tidak memberikan jaminan atas kontennya. Harap berhati-hati saat menggunakan beranda yang tidak dikenal!</string>
-    <string name="settings_launcher_home_page_url">URL beranda:</string>
     <string name="settings_launcher_home_page_loading">Memuat beranda</string>
     <string name="game_vulkan_check_title">Cek Vulkan</string>
     <string name="game_vulkan_check_text">Periksa apakah perangkat kamu bisa menjalankan Minecraft 26.4 Snapshot 1 dengan Vulkan. Hasil ini hanya untuk referensi saja.</string>
     <string name="game_vulkan_check_version">Versi Vulkan: %s</string>
-    <string name="game_vulkan_check_turnip">Menggunakan Turnip: %s</string>
     <string name="game_vulkan_check_extensions">Ekstensi yang diperlukan:</string>
     <string name="game_vulkan_check_missing_extensions">Ekstensi yang tidak tersedia:</string>
     <string name="game_vulkan_check_features">Fitur yang diperlukan:</string>
@@ -1326,6 +1316,7 @@ Pasang manual, jika tidak game bisa gagal saat dijalankan.</string>
     <string name="onboarding_next">Berikutnya</string>
     <string name="onboarding_prev">Sebelumnya</string>
     <string name="onboarding_finish_docs">Semua dibaca — pilih kelompok usia</string>
+    <string name="onboarding_finish_docs_reconfirm">Semua dibaca — setuju dan lanjutkan</string>
     <string name="onboarding_age_under18">Di bawah 18</string>
     <string name="onboarding_age_adult">18 atau lebih</string>
     <string name="onboarding_age_note">Jawab dengan jujur. Di tempat hukum mewajibkan, usia memengaruhi waktu bermain.</string>
@@ -1365,4 +1356,7 @@ Pasang manual, jika tidak game bisa gagal saat dijalankan.</string>
     <string name="home_feed_manage_add">Tambah</string>
     <!-- 28.3.2：渲染器详细参数标题（四个渲染器） -->
     <string name="settings_advanced_renderer_title">Detail perender (keempat perender)</string>
+    <string name="settings_advanced_mod_title">Mod dan API wajib</string>
+    <string name="settings_mod_api_lock_title">Kunci API mod</string>
+    <string name="settings_mod_api_lock_summary">Aktif: memilih Fabric, Quilt, atau Legacy Fabric otomatis menambahkan API yang sesuai, dan API itu tidak bisa dihapus atau dinonaktifkan di pengelolaan mod. Nonaktif: tidak ada yang ditambahkan otomatis dan pemasangan manual, penghapusan, serta penonaktifan diizinkan; pasang atau lewati API-nya sesuai keinginan.</string>
 </resources>

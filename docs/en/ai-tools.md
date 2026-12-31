@@ -16,8 +16,8 @@ It can also **bring up multiplayer end to end**:
 
 So a request like "get multiplayer working for me" can be completed without you ever telling it a port number.
 
-It can also browse the web: `web_search`, `fetch_webpage`, `search_mcmod` (DuckDuckGo or the official DeepSeek
-search; toggle in AI settings; internal addresses blocked)
+It can also browse the web: `web_search`, `fetch_webpage`, `search_mcmod` (multi-engine web search or the
+official DeepSeek search; toggle in AI settings; internal addresses blocked)
 
 It never gains permissions that were not granted.
 
@@ -26,7 +26,7 @@ It never gains permissions that were not granted.
 
 | Tool | Purpose |
 |---|---|
-| `list_files` / `read_file` / `write_file` / `delete_file` / `copy_file` | Inside the app (game directory); `delete_file` **deletes permanently, no recycle bin** |
+| `list_files` / `read_file` / `write_file` / `delete_file` / `copy_file` | Inside the app (game directory); `delete_file` moves the file to `.recycle_bin/` first, so it can be restored from the file manager |
 | `public_list` / `public_read` / `public_write` / `public_mkdir` | Public storage such as Download (needs "All files access") |
 | `public_move_to_recycle_bin` | Cleanup by **moving to the recycle bin** (app-private `.recycle_bin/`), never a real delete |
 | `import_from_public` | Copy a jar / modpack from Download into the game directory |
@@ -60,12 +60,19 @@ These are not plain strings in `options.txt`; the tools map them for you:
 
 - Switch: Settings → AI settings → Web access
 - Two engines to choose from:
-  - **DuckDuckGo** (default, no key);
+  - **Multi-engine web search** (default, no key): it tries DuckDuckGo HTML, DuckDuckGo Lite, Bing and Mojeek in
+    turn, and adds Baidu for Chinese queries; when one level is blocked, returns nothing or fails to parse, it
+    moves on to the next;
   - **DeepSeek Search** (needs a search key in AI settings and bills per successful request) — reuse the same
     key when your main model is DeepSeek.
+- Multi-engine results start by stating **which engine answered, which engines were tried and why each one
+  failed** (network error / blocked by bot protection / no results / parse failure / time budget exhausted),
+  instead of a bare "search failed".
 - When DeepSeek Search is unavailable (no key, invalid key, out of credit, rate limited, timeout, network error),
-  the result starts with a **clear reason** and automatically falls back to DuckDuckGo: the turn keeps working,
-  and the AI never pretends the results came from DeepSeek.
+  the result starts with a **clear reason** and automatically falls back to multi-engine web search: the turn
+  keeps working, and the AI never pretends the results came from DeepSeek.
+- When every engine fails, the reasons are listed one by one; a single source being blocked no longer takes
+  the whole web search down.
 - DeepSeek returns long summaries only; when a page body is needed, the AI fetches that page separately.
 - You can also let the AI change this itself: say "switch web search to DeepSeek" and it updates the search engine
   and search key (leave the key empty to reuse the main model's key). The same works for other AI settings
@@ -106,3 +113,10 @@ These are not plain strings in `options.txt`; the tools map them for you:
 | Music | `music_status` `music_control` |
 | Favorites | `list_favorites` `remove_favorite` |
 | Settings | `list_settings` `get_setting` `set_setting` `update_ai_setting` |
+
+## Settings come with descriptions
+
+`list_settings` / `get_setting` include the description, type and allowed values of every setting (memory in MB,
+download source / mirror, the renderers you can choose, and so on), and `set_setting` lists the allowed values when
+a value is invalid. Instance configuration fields work the same way. The AI therefore reads the description before
+changing anything instead of guessing keys or value ranges.

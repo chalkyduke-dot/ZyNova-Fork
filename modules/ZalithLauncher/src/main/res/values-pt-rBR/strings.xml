@@ -1141,23 +1141,13 @@
     <string name="notification_jvm_running_name">Serviço Keep-Alive da JVM</string>
     <string name="generic_edit">Editar</string>
     <string name="generic_view">Visualizar</string>
-    <string name="page_title_home_page_editor">Editor da Página Inicial</string>
     <string name="versions_overview_log">Executando a Log</string>
     <string name="settings_launcher_home_page_title">Página Inicial</string>
     <string name="settings_launcher_home_page_type_blank">Em branco</string>
-    <string name="settings_launcher_home_page_type_local">Carregar do Local</string>
-    <string name="settings_launcher_home_page_type_url">Carregar da URL</string>
-    <string name="settings_launcher_home_page_type_local_tip">Edite o arquivo da página inicial local do launcher. O launcher usa uma sintaxe Markdown estendida para descrever a página inicial. Após a edição, clique em atualizar para recarregar a página inicial.</string>
-    <string name="settings_launcher_home_page_type_local_gen_doc">Gerar Documento</string>
-    <string name="settings_launcher_home_page_type_local_gen_doc_exists">Já existe um arquivo de página inicial. Tem certeza de que deseja sobrescrever a página inicial existente e regenerar a página inicial da documentação oficial?</string>
-    <string name="settings_launcher_home_page_type_url_tip">Busca o arquivo da página inicial do launcher a partir do link especificado e o armazena em cache. Em seguida, atualiza e recarrega a página inicial periodicamente</string>
-    <string name="settings_launcher_home_page_type_warning">Páginas iniciais personalizadas são conteúdo de terceiros. O iniciador não oferece nenhuma garantia quanto ao conteúdo delas. Tenha cuidado ao aceitar páginas iniciais desconhecidas!</string>
-    <string name="settings_launcher_home_page_url">URL de download da página inicial:</string>
     <string name="settings_launcher_home_page_loading">Carregando a página inicial</string>
     <string name="game_vulkan_check_title">Verificar Vulkan</string>
     <string name="game_vulkan_check_text">Verifique se seu dispositivo é compatível com a execução do Minecraft 26.4 Snapshot 1 ou superior com Vulkan. Os resultados são apenas para referência.</string>
     <string name="game_vulkan_check_version">Versão do Vulkan: %s</string>
-    <string name="game_vulkan_check_turnip">Usando Turnip: %s</string>
     <string name="game_vulkan_check_extensions">Extensões necessárias:</string>
     <string name="game_vulkan_check_missing_extensions">Extensões ausentes:</string>
     <string name="game_vulkan_check_features">Recursos necessários:</string>
@@ -1527,9 +1517,6 @@
     <string name="about_contact_x">X oficial (conta principal)</string>
     <string name="about_contact_email">E-mail do projeto</string>
     <string name="about_contact_copied">Copiado para a área de transferência</string>
-    <string name="about_mascot_tag">Mascote</string>
-    <string name="about_mascot_text">Mascote do ZyNova</string>
-    <string name="about_mascot_desc">Mascote: Wuliaode Kelin</string>
     <string name="about_launcher_unofficial_notice">ZyNova é uma versão modificada não oficial do ZalithLauncher2, mantida de forma independente por zzy, e não é uma versão oficial.</string>
     <string name="about_launcher_license">Licença</string>
     <string name="about_launcher_author_zzy_text">Mantenedor do %s</string>
@@ -1682,6 +1669,7 @@
     <string name="settings_network_cache_summary">Arquivos temporários usam %1$s. A limpeza nunca toca nos jogos instalados.</string>
     <string name="settings_network_cache_clear">Limpar</string>
     <string name="ai_error_runaway">"%1$s" foi chamado %2$d vezes com exatamente os mesmos argumentos, então parece travado em loop e foi interrompido. Tente descrever o que precisa de outra forma.</string>
+    <string name="ai_error_step_limit">Atingido o limite de rodadas de chamadas de ferramentas (%1$d) desta tarefa e interrompido. Diga se devo continuar ou divida a tarefa em passos menores.</string>
     <string name="ai_error_no_tool">Não existe ferramenta chamada `%1$s`. Veja a lista de ferramentas no prompt do sistema.</string>
     <!-- 28.3.2 移植（#91 主页改版）：最近游玩世界 / 全部世界列表 / 自定义主页资讯；渲染器详目标题修正 -->
     <string name="home_recent_worlds_title">Jogados recentemente</string>
@@ -1712,4 +1700,7 @@
     <string name="home_feed_manage_add">Adicionar</string>
     <!-- 28.3.2：渲染器详细参数标题（四个渲染器） -->
     <string name="settings_advanced_renderer_title">Detalhes do renderizador (todos os quatro renderizadores)</string>
+    <string name="settings_advanced_mod_title">Mods e APIs necessárias</string>
+    <string name="settings_mod_api_lock_title">Bloqueio da API de mods</string>
+    <string name="settings_mod_api_lock_summary">Ativado: escolher Fabric, Quilt ou Legacy Fabric adiciona automaticamente a API correspondente, e essa API não pode ser excluída nem desativada no gerenciamento de mods. Desativado: nada é adicionado automaticamente; instalar, excluir ou desativar manualmente é permitido, e a instalação das APIs fica à sua escolha.</string>
 </resources>

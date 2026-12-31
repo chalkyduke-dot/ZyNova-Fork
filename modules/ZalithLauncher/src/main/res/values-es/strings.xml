@@ -1109,6 +1109,7 @@
     <string name="onboarding_next">Siguiente</string>
     <string name="onboarding_prev">Anterior</string>
     <string name="onboarding_finish_docs">Todo leído: elige grupo de edad</string>
+    <string name="onboarding_finish_docs_reconfirm">Todo leído: acepto y continuar</string>
     <string name="onboarding_age_under18">Menos de 18</string>
     <string name="onboarding_age_adult">18 o más</string>
     <string name="onboarding_age_note">Responde con sinceridad. Donde la ley lo exige, la edad afecta al tiempo de juego disponible.</string>
@@ -1202,6 +1203,7 @@
     <string name="versions_export_tip_remote_1">Al exportar, el launcher intentará emparejar recursos remotos en la plataforma %s y enlazarlos en lugar de empaquetarlos</string>
     <string name="versions_export_tip_remote_2">Al mismo tiempo, los mods desactivados se incluirán como componentes opcionales.</string>
     <string name="ai_error_runaway">«%1$s» se llamó %2$d veces con exactamente los mismos argumentos, parece atascado en un bucle y se ha detenido</string>
+    <string name="ai_error_step_limit">Se alcanzó el límite de rondas de llamadas a herramientas (%1$d) para esta tarea y se detuvo. Dime si debo continuar o divide la tarea en pasos más pequeños.</string>
     <string name="ai_privacy_message">Cuando las funciones de IA están activas, lo siguiente **se envía al proveedor de IA que configuraste** (DeepSeek o el endpoint compatible que introdujiste):\n\n· datos del juego</string>
     <!-- 28.3.2 移植（#91 主页改版）：最近游玩世界 / 全部世界列表 / 自定义主页资讯；渲染器详目标题修正 -->
     <string name="home_recent_worlds_title">Jugados recientemente</string>
@@ -1232,4 +1234,7 @@
     <string name="home_feed_manage_add">Añadir</string>
     <!-- 28.3.2：渲染器详细参数标题（四个渲染器） -->
     <string name="settings_advanced_renderer_title">Detalles del renderizador (los cuatro renderizadores)</string>
+    <string name="settings_advanced_mod_title">Mods y API requeridas</string>
+    <string name="settings_mod_api_lock_title">Bloqueo de API de mods</string>
+    <string name="settings_mod_api_lock_summary">Activado: al elegir Fabric, Quilt o Legacy Fabric se añade automáticamente la API correspondiente, y esa API no se puede eliminar ni desactivar en la gestión de mods. Desactivado: no se añade nada automáticamente y se permite instalar, eliminar o desactivar manualmente; la decisión de instalar esas API queda en tus manos.</string>
 </resources>
