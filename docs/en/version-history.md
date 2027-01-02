@@ -15,7 +15,8 @@ release branch, so any historical version can be reviewed as complete source cod
 - 28.3.1 was an abandoned development branch that never carried a version number, so it has no
   release branch; stage names such as `28.1.0 LTS` belong to their version branch.
 
-## All historical versions (93 + 28.8.1 unreleased)
+Current stable is **28.9.9** (2027-01-01); the website and README main download is the 28.9.9 universal APK (Discord Rich Presence in stable). Unreleased (merged to main, not released, not verified on a real device): fixed modpack import getting stuck on the download screen — each mod link resolution now times out after 30 seconds, a single failure no longer blocks the whole import, and resolution progress (resolved/total) is shown (PR #161).
+## All historical versions (101 + 28.8.1 unreleased)
 
 | Version | Type | Date | Commit | Branch | Release |
 |---|---|---|---|---|---|
@@ -103,7 +104,7 @@ release branch, so any historical version can be reviewed as complete source cod
 | 28.7.11 | Beta | 2026-12-25 | `af51cd08` | [release/v28.7.11](https://github.com/zzy89216-gif/ZyNova/tree/release/v28.7.11) | [Release](https://github.com/zzy89216-gif/ZyNova/releases/tag/v28.7.11) |
 | 28.7.12 | Beta | 2026-12-25 | `75329e77` | [release/v28.7.12](https://github.com/zzy89216-gif/ZyNova/tree/release/v28.7.12) | [Release](https://github.com/zzy89216-gif/ZyNova/releases/tag/v28.7.12) |
 | 28.8.0 | Stable | 2026-12-25 | `db409470` | [release/v28.8.0](https://github.com/zzy89216-gif/ZyNova/tree/release/v28.8.0) | [Release](https://github.com/zzy89216-gif/ZyNova/releases/tag/v28.8.0) |
-| 28.8.1 | Unreleased (branch only, no Release; latest stable was 28.8.0 then; now 28.9.0) | 2026-12-26 | `6d81ba3` | [release/v28.8.1](https://github.com/zzy89216-gif/ZyNova/tree/release/v28.8.1) | — |
+| 28.8.1 | Unreleased (branch only, no Release; latest stable was 28.8.0 then; now 28.9.9) | 2026-12-26 | `6d81ba3` | [release/v28.8.1](https://github.com/zzy89216-gif/ZyNova/tree/release/v28.8.1) | — |
 | 28.8.2 | Beta | 2026-12-26 | `0f211ca` | [release/v28.8.2](https://github.com/zzy89216-gif/ZyNova/tree/release/v28.8.2) | [Release](https://github.com/zzy89216-gif/ZyNova/releases/tag/v28.8.2) |
 | 28.8.3 | Beta | 2026-12-26 | `f6ff1c8` | [release/v28.8.3](https://github.com/zzy89216-gif/ZyNova/tree/release/v28.8.3) | [Release](https://github.com/zzy89216-gif/ZyNova/releases/tag/v28.8.3) |
 | 28.8.4 | Beta | 2026-12-26 | `5eee3b4` | [release/v28.8.4](https://github.com/zzy89216-gif/ZyNova/tree/release/v28.8.4) | [Release](https://github.com/zzy89216-gif/ZyNova/releases/tag/v28.8.4) |
@@ -113,3 +114,12 @@ release branch, so any historical version can be reviewed as complete source cod
 | 28.8.8 | Beta | 2026-12-26 | `8b828d8` | [release/v28.8.8](https://github.com/zzy89216-gif/ZyNova/tree/release/v28.8.8) | [Release](https://github.com/zzy89216-gif/ZyNova/releases/tag/v28.8.8) |
 | 28.9.0 | Stable | 2026-12-26 | `1424fd5` | [release/v28.9.0](https://github.com/zzy89216-gif/ZyNova/tree/release/v28.9.0) | [Release](https://github.com/zzy89216-gif/ZyNova/releases/tag/v28.9.0) |
 | 28.9.1 | Beta | 2026-12-28 | `26f10d1` | [release/v28.9.1](https://github.com/zzy89216-gif/ZyNova/tree/release/v28.9.1) | [Release](https://github.com/zzy89216-gif/ZyNova/releases/tag/v28.9.1) |
+| 28.9.2 | Beta | 2026-12-31 | `865663b` | [release/v28.9.2](https://github.com/zzy89216-gif/ZyNova/tree/release/v28.9.2) | [Release](https://github.com/zzy89216-gif/ZyNova/releases/tag/v28.9.2) |
+| 28.9.3 | Beta | 2026-12-31 | `5a43886` | [release/v28.9.3](https://github.com/zzy89216-gif/ZyNova/tree/release/v28.9.3) | [Release](https://github.com/zzy89216-gif/ZyNova/releases/tag/v28.9.3) |
+| 28.9.4 | Beta | 2027-01-01 | `bd0825a` | [release/v28.9.4](https://github.com/zzy89216-gif/ZyNova/tree/release/v28.9.4) | [Release](https://github.com/zzy89216-gif/ZyNova/releases/tag/v28.9.4) |
+| 28.9.5 | Stable | 2027-01-01 | `bae75db` | [release/v28.9.5](https://github.com/zzy89216-gif/ZyNova/tree/release/v28.9.5) | [Release](https://github.com/zzy89216-gif/ZyNova/releases/tag/v28.9.5) |
+| 28.9.6 | Beta | 2027-01-01 | `78b701e` | [release/v28.9.6](https://github.com/zzy89216-gif/ZyNova/tree/release/v28.9.6) | [Release](https://github.com/zzy89216-gif/ZyNova/releases/tag/v28.9.6) |
+| 28.9.7 | Beta | 2027-01-01 | `141de07` | [release/v28.9.7](https://github.com/zzy89216-gif/ZyNova/tree/release/v28.9.7) | [Release](https://github.com/zzy89216-gif/ZyNova/releases/tag/v28.9.7) |
+| 28.9.8 | Beta | 2027-01-01 | `dd8ff15` | [release/v28.9.8](https://github.com/zzy89216-gif/ZyNova/tree/release/v28.9.8) | [Release](https://github.com/zzy89216-gif/ZyNova/releases/tag/v28.9.8) |
+| 28.9.9 | Stable | 2027-01-01 | `3ea55c7` | [release/v28.9.9](https://github.com/zzy89216-gif/ZyNova/tree/release/v28.9.9) | [Release](https://github.com/zzy89216-gif/ZyNova/releases/tag/v28.9.9) |
+| 28.9.10 | Test | 2027-01-02 | `d5f9a7e` | [release/v28.9.10](https://github.com/zzy89216-gif/ZyNova/tree/release/v28.9.10) | [Release](https://github.com/zzy89216-gif/ZyNova/releases/tag/v28.9.10) |

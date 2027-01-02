@@ -218,4 +218,66 @@ class RendererSelectionTest {
             RendererCompatibility.isKnownToCrash(MOBILE_GLUES_UNIQUE_IDENTIFIER, null)
         )
     }
+
+    @Test
+    fun pluginMobileGluesIsKnownToCrashOn263() {
+        //议题 #167：插件版 MobileGlues 唯一标识符是包名，只认内置标识符拦不住，
+        //26.3 照样除零崩溃；靠显示名/id 识别后必须拦住并回退
+        val pluginMobileGlues = RendererSelection.Candidate(
+            identifier = "com.example.mobileglues.plugin",
+            name = "MobileGlues",
+            rendererId = "mobileglues",
+        )
+        assertTrue(
+            RendererCompatibility.isKnownToCrash(
+                pluginMobileGlues.identifier, "26.3",
+                pluginMobileGlues.name, pluginMobileGlues.rendererId
+            )
+        )
+        assertFalse(
+            RendererCompatibility.isKnownToCrash(
+                pluginMobileGlues.identifier, "1.21.4",
+                pluginMobileGlues.name, pluginMobileGlues.rendererId
+            )
+        )
+        val caps = DeviceCapabilities(
+            glEsVersionCode = (3 shl 16) or 2,
+            supportsVulkan = true,
+        )
+        assertEquals(
+            "ironized",
+            pick(
+                pluginMobileGlues.identifier, "26.3", caps,
+                candidates = listOf(pluginMobileGlues, ironized)
+            )
+        )
+        //名字不沾边的插件渲染器不受影响
+        val otherPlugin = RendererSelection.Candidate(
+            identifier = "com.example.other",
+            name = "OtherRenderer",
+            rendererId = "other",
+        )
+        assertFalse(
+            RendererCompatibility.isKnownToCrash(
+                otherPlugin.identifier, "26.3", otherPlugin.name, otherPlugin.rendererId
+            )
+        )
+        //名字里粘着 mobileglues 的别的插件不误拦，只认独立词
+        assertFalse(
+            RendererCompatibility.isKnownToCrash(
+                "com.example.fix", "26.3", "MobileGluesFix", "mobilegluesfix"
+            )
+        )
+        assertFalse(
+            RendererCompatibility.isKnownToCrash(
+                "com.example.not", "26.3", "NotMobileGlues", "notmobileglues"
+            )
+        )
+        //带版本号的插件版 MobileGlues 仍拦住
+        assertTrue(
+            RendererCompatibility.isKnownToCrash(
+                "com.example.mg", "26.3", "MobileGlues 2.0.1", "mobileglues-plugin"
+            )
+        )
+    }
 }

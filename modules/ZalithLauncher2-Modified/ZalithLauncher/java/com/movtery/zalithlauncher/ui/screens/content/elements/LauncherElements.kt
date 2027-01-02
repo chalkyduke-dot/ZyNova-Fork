@@ -37,6 +37,7 @@
 package com.movtery.zalithlauncher.ui.screens.content.elements
 
 import android.app.Activity
+import android.content.Intent
 import android.net.Uri
 import android.os.Parcelable
 import androidx.compose.foundation.layout.Arrangement
@@ -71,8 +72,8 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -97,9 +98,11 @@ import com.movtery.zalithlauncher.game.renderer.RendererCompatibility
 import com.movtery.zalithlauncher.game.renderer.RendererInterface
 import com.movtery.zalithlauncher.game.renderer.Renderers
 import com.movtery.zalithlauncher.game.version.installed.Version
+import com.movtery.zalithlauncher.game.version.installed.VersionFolders
 import com.movtery.zalithlauncher.game.version.installed.hasVulkanBackend
 import com.movtery.zalithlauncher.game.version.installed.utils.isBiggerVer
 import com.movtery.zalithlauncher.game.version.installed.utils.isLowerVer
+import com.movtery.zalithlauncher.game.voicechat.VoiceChatAndroidCompat
 import com.movtery.zalithlauncher.setting.AllSettings
 import com.movtery.zalithlauncher.setting.enums.isLauncherInDarkTheme
 import com.movtery.zalithlauncher.ui.AndroidStringText
@@ -182,6 +185,16 @@ sealed interface LaunchGameOperation {
         val quickPlay: QuickPlay?
     ): LaunchGameOperation
 
+    /**
+     * 实例里有 Simple Voice Chat，但没有第三方 Android Audio Shim：
+     * 启动前先把实验性适配的现状与安装引导说清，用户可去 Modrinth
+     * 下载 Shim，也可以明确选择仍然启动（语音可能无声）。
+     */
+    data class VoiceChatShimMissing(
+        val version: Version,
+        val quickPlay: QuickPlay?
+    ): LaunchGameOperation
+
     /** 尝试启动：启动前检查一些东西 */
     data class TryLaunch(
         val version: Version?,
@@ -252,7 +265,7 @@ fun LaunchGameOperation(
         is LaunchGameOperation.NoAccount -> {
             LaunchedEffect(Unit) {
                 eventViewModel.sendToast(androidText(R.string.game_launch_no_account))
-                //直接进入账号管理界面，打开离线登录 / 认证服务器菜单
+                //直接进入账号管理界面，正版登录优先
                 toAccountManageScreen(FirstLoginMenu.NORMAL)
                 launchGameViewModel.updateOperation(LaunchGameOperation.None)
             }
@@ -333,6 +346,37 @@ fun LaunchGameOperation(
                 }
             )
         }
+        is LaunchGameOperation.VoiceChatShimMissing -> {
+            val version = operation.version
+            val quickPlay = operation.quickPlay
+            SimpleAlertDialog(
+                title = stringResource(R.string.voicechat_shim_missing_title),
+                text = stringResource(R.string.voicechat_shim_missing_message),
+                confirmText = stringResource(R.string.voicechat_shim_open_modrinth),
+                dismissText = stringResource(R.string.voicechat_launch_anyway),
+                //点弹窗外不能误触「仍然启动」，必须明确选一个
+                dismissByDialog = false,
+                onConfirm = {
+                    //去 Modrinth 下 Shim：这次先不启动，装好再回来点启动
+                    runCatching {
+                        activity.startActivity(
+                            Intent(
+                                Intent.ACTION_VIEW,
+                                Uri.parse(VoiceChatAndroidCompat.AUDIO_SHIM_MODRINTH_URL)
+                            )
+                        )
+                    }.onFailure {
+                        Logger.warning("LauncherElements", "Failed to open Android Audio Shim page", it)
+                    }
+                    launchGameViewModel.updateOperation(LaunchGameOperation.None)
+                },
+                onDismiss = {
+                    //用户明确选择仍然启动：use_natives=false 的配置准备
+                    //在 GameLaunchFlow 里照常做，只是没有 Shim 时语音可能无声
+                    launchGameViewModel.updateOperation(LaunchGameOperation.RealLaunch(version, quickPlay))
+                }
+            )
+        }
         is LaunchGameOperation.TryLaunch -> {
             LaunchedEffect(Unit) {
                 //全段捕获：启动前检查里任何异常（版本信息为空、渲染器解析、
@@ -388,7 +432,10 @@ fun LaunchGameOperation(
                     //或插件注入的渲染器），并明确告诉用户原因与建议（议题 #106 第 3、4 条）
                     RendererCompatibility.findKnownCrash(
                         runCatching { currentRenderer.getUniqueIdentifier() }.getOrNull(),
-                        mcVer
+                        mcVer,
+                        //插件版渲染器标识符是包名，靠名字/id 识别（议题 #167）
+                        runCatching { currentRenderer.getRendererName() }.getOrNull(),
+                        runCatching { currentRenderer.getRendererId() }.getOrNull(),
                     )?.let { crash ->
                         launchGameViewModel.updateOperation(
                             LaunchGameOperation.KnownCrashRenderer(currentRenderer, version, quickPlay, crash)
@@ -429,6 +476,35 @@ fun LaunchGameOperation(
                     }.getOrDefault(emptyList())
                     if (unsupportedPlugins.isNotEmpty()) {
                         launchGameViewModel.updateOperation(LaunchGameOperation.UnsupportedPlugins(unsupportedPlugins, version, quickPlay))
+                        return@LaunchedEffect
+                    }
+
+                    //Simple Voice Chat 安卓适配（实验性）：有语音模组但没有
+                    //第三方 Android Audio Shim 时，先弹引导再决定是否启动。
+                    //这里只扫 mods 文件名（不解析每个 jar），改名到认不出的
+                    //语音模组不会弹引导，但 GameLaunchFlow 里按模组 ID
+                    //做的 use_natives=false 配置准备仍然生效。
+                    //检测失败只记日志、照常启动，绝不因为引导检查拦住进游戏。
+                    val voiceChatDetection = try {
+                        withContext(Dispatchers.IO) {
+                            val modsDir = VersionFolders.MOD.getDir(version.getGameDir())
+                            VoiceChatAndroidCompat.detectFromFileNames(
+                                modsDir.listFiles()
+                                    ?.filter { it.isFile }
+                                    ?.map { it.name }
+                                    ?: emptyList()
+                            )
+                        }
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (th: Throwable) {
+                        Logger.warning("LauncherElements", "Voice chat shim check failed", th)
+                        null
+                    }
+                    if (voiceChatDetection?.needsShimGuidance == true) {
+                        launchGameViewModel.updateOperation(
+                            LaunchGameOperation.VoiceChatShimMissing(version, quickPlay)
+                        )
                         return@LaunchedEffect
                     }
 

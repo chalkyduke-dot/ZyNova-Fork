@@ -181,9 +181,32 @@ object Renderers {
                         ?.let { it in VULKAN_RENDERER_IDS } == true,
             minGlEsVersionCode = runCatching { minGlEsVersionCode }.getOrDefault(0),
             isExperimental = runCatching { isExperimental }.getOrDefault(false),
+            //插件版渲染器唯一标识符是包名，已知必崩名单靠名字/id 识别（议题 #167）
+            name = runCatching { getRendererName() }.getOrNull(),
+            rendererId = runCatching { getRendererId() }.getOrNull(),
         )
 
     /** 回退顺序：Krypton Wrapper → Ironized Zink → GL4ES → MobileGlues（再按双门控过滤） */
+    fun fallbackOrderIdentifiers(): List<String> = fallbackOrder()
+
+    /**
+     * 崩溃后换渲染器重试用的候选快照（与启动前解析同一套双门控数据）。
+     * 只读：不改当前渲染器、不写用户设置。
+     */
+    fun candidatesForCrashFallback(): List<RendererSelection.Candidate> {
+        ensureInitialized()
+        return getRenderers().map { it.toCandidate() }
+    }
+
+    /** 按唯一标识符查渲染器显示名；查不到返回标识符本身，界面不显示空白。 */
+    fun rendererNameOf(identifier: String?): String {
+        if (identifier.isNullOrBlank()) return identifier.orEmpty()
+        ensureInitialized()
+        return getRenderers().firstOrNull {
+            identifier.equals(it.getUniqueIdentifier())
+        }?.let { runCatching { it.getRendererName() }.getOrNull() } ?: identifier
+    }
+
     private fun fallbackOrder(): List<String> = listOf(
         KryptonWrapperRenderer.getUniqueIdentifier(),
         IronizedZinkRenderer.getUniqueIdentifier(),

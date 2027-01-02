@@ -1,10 +1,17 @@
 # ZyNova 项目交接文档（Handoff）
 
-> 2026-12-26 当前状态：最新正式版 28.9.0（2026-12-26，自 28.8.0 以来测试版内容转正，版本行真机确认修复）。插件 API v2 已随 28.9.0 正式版发布：Java/Kotlin/C/C++/Python/Rust，页面底部入口卡片/引擎入口/下载镜像/启动参数钩子，八级分权，密钥不经协议提供；领域扩展目前为入口卡片、不接入宿主对应系统。代码 PluginExtensions.kt + 协议 v2，文档 plugin-development 中英。 对外口径：自动下载前置依赖只在快捷链路成立（快捷安装/收藏快捷下载/AI 安装自动递归必需前置；普通详情页安装只装所选文件，前置点开手动装；上游普通下载弹窗必装默认勾选随主资源递归安装，勿写上游手动处理前置），README features 图第三卡为「AUTO DEPENDENCIES」，不再宣称「1-TAP INSTALL / 一键安装一步装完」。与上游完整差距对比表（19 行，含上游领先项）在 README 中英、日语页与官网中英。
+> 2027-01-02 当前状态：最新测试版 28.9.10（2027-01-02，预发布，未真机验证，官网主下载仍为正式版 28.9.9 通用包）；最新正式版 28.9.9（2027-01-01，Discord 游戏状态转正：主界面发呆/游戏内正在玩两档、退出游戏回发呆跨进程修复、图标改官网 URL；28.9.6–28.9.8 为测试版）。GitHub 下载量截至 2027-01-01 为 1,168 次（徽章约 1.2k，不含其他渠道）；预计累计装机量 6,000+ 为估算。以下为历史记录。插件 API v2 已随 28.9.0 正式版发布：Java/Kotlin/C/C++/Python/Rust，页面底部入口卡片/引擎入口/下载镜像/启动参数钩子，八级分权，密钥不经协议提供；领域扩展目前为入口卡片、不接入宿主对应系统。代码 PluginExtensions.kt + 协议 v2，文档 plugin-development 中英。 对外口径：自动下载前置依赖只在快捷链路成立（快捷安装/收藏快捷下载/AI 安装自动递归必需前置；普通详情页安装只装所选文件，前置点开手动装；上游普通下载弹窗必装默认勾选随主资源递归安装，勿写上游手动处理前置），README features 图第三卡为「AUTO DEPENDENCIES」，不再宣称「1-TAP INSTALL / 一键安装一步装完」。与上游完整差距对比表（19 行，含上游领先项）在 README 中英、日语页与官网中英。
 
-- **日语站翻译修正（2026-12-27，分支 `fix/ja-translation-20261227`，未发版）**：按日本用户反馈修正 `website/src/i18n/ja.ts` 与 `i18n/ja/README.md` 七处日语表述（独自開発／開発・維持／Terracotta（テラコッタ）／ゲームスペースへのショートカット／注意事項の確認／公開されているプラグインはまだ0件／Issueを作成して報告する・公式の配布元）。推送与线上生效以实际部署为准。
-- **装机量庆祝公告（2026-12-26，分支 `feat/celebrate-6000-20261226`，未发版）**：维护者公布累计装机量突破 6,000；README 中英、23 个语言介绍页最顶部（语言行之上）🎉 加粗庆祝句加金色徽章（GitHub 过滤金色文字）、官网中英日三语顶部静态横幅、应用内远程公告庆祝版（id `celebrate-6000-2026-12-26-1`，once）同步庆祝。推送与线上生效状态以实际部署为准，未确认前不要宣称已上线。
-- **文档/官网全修与日语站（2026-12-26，分支 `fix/docs-ja-20261226`，本地提交待推送，未发版）**：22 个语言介绍页工坊口径更正为当前 0 条、插件 API v2 随 28.9.0 正式版（逐语言本地化）；官网新增站内日语站 `/JA/`（`website/src/i18n/ja.ts` 整站文案，AI 翻译待母语者校对），中文/English/日本語三选一同处顶栏与页脚切换，根路径按浏览器语言判定（ja→日语、en→英文、其余中文，路径前缀优先）；日语站用户文档落英文文档并注明，更新说明注明中文原文；sitemap/hreflang 加日语。官网与 README 主界面/渲染器截图换 28.9.0 真机图（圆形启动按钮、6 渲染器列表），新增 Vulkan 驱动截图，图注删「旧版」说法。版本分支计数统一 93 条（2.5–28.9.0）；`website/package.json` 许可证字段改 `SEE LICENSE IN ../LICENSE`（GPL-3.0 + 第七条附加条款无准确 SPDX 表达式）；AGENTS Release 清单补 28.5.7 仅分支未发布、上一正式版更正 28.8.0。推送后须等 Website workflow 绿并实测主站/镜像三语入口，线上生效前不要宣称日语站已上线。
+- **免责声明门控修复 + 真全屏 + 只看一次（2027-01-02，未发版、未真机验证，正式版仍为 28.9.9）**：28.9.10 真机反馈滑到底勾选后「下一步」仍灰、缓慢滑动抽搐。根因是滑到底状态经 LaunchedEffect 二次同步进另一份状态，同步丢失时按钮不亮，同步写状态还让滑动反复重组。现滑到底在滚动流里锁存、勾选单独一份、按钮直接算出，滚动位置不进组合；声明页真全屏沉浸隐藏系统栏。同意只看一次落盘 `advancedAuthDisclaimerAccepted`，之后高级入口直接进选择页；已有离线/第三方账号且未同意用户进账号页强制弹一次。单测 `AdvancedAuthGateTest` 覆盖只看一次/强制一次/账号类型判定。
+- **工坊官方示范插件源码模板（2027-01-02，分支 `feat/official-sample-plugins-20270102`，随 28.9.10 测试版发布、未真机验证，正式版仍为 28.9.9）**：三个官方示范插件源码放 `examples/official-plugins/`（独立 APK 工程、不纳入主构建、只用协议 v1 能力 `API_VERSION=1`、无第三方依赖、协议常量副本与宿主逐字一致）：帧率主题 `com.zynova.official.fpstheme`（`home_card,theme,page,state,events`，五套配色预设+卡片显示实例+事件刷新，不联网；协议无游戏内帧率数据，不显示/不伪造 FPS，页面刷新率取系统 Display 真实值）、服务器列表 `com.zynova.official.serverlist`（`home_card,page`+INTERNET，本地 SharedPreferences 存地址，页面点刷新才在插件进程走 Server List Ping 显示延迟/人数/版本/MOTD，不支持 SRV/基岩版）、皮肤查看 `com.zynova.official.skinviewer`（`home_card,page`+INTERNET，手动输入正版玩家名经 Minecraft Services lookup+sessionserver 查公开皮肤并本地拼头像/全身正面，协议不给账号名/UUID/令牌故读不到当前账号）。每插件含 `.gitignore`（keystore/密码不进仓库）、`keystore.properties.example` 与可选 release 签名配置（无 `keystore.properties` 时 release 为未签名包）。工坊条目草稿在 `examples/official-plugins/workshop-prep/`（名称/包名/版本已定，`certSha256` 为 TODO 占位、`downloadUrl` 指向未建的计划仓库 `zynova-zzy89216-gif-<名称>`；注意 CI 前缀规则要求作者段=owner，维护者也不能用 `zynova-official-` 段），**未进 `plugins/listings/`、工坊仍 0 条**。卡点：正式签名 keystore（私钥离线保管）、建规范命名仓库发 Release APK、真机验收截图、逐个提上架 PR（CI 一次只放行一个条目）均待维护者决策，未假装上架、未用 debug 签名冒充。文档中英（plugin-development 新增官方示范节 + plugin 工坊节指针，写明未上架/未随正式版发布；文档篇数不新增页），官网未加未发版宣传，无应用内文案变更。
+- **游戏内输入法自定义文本框修复（2027-01-02，分支 `fix/ime-input-20270102`，随 28.9.10 测试版发布、未真机验证，正式版仍为 28.9.9）**：维护者反馈进自家服务器登录插件独立密码 UI 时输入法唤得出但打不进字、粘贴也粘不进去。根因是 IME 提交文本转发不完整：非 SDL 路径（`TouchCharInput` 差异同步 → `VMViewModel.sendText` → `LWJGLCharSender.sendChar`）只发 GLFW 字符事件、不发按键事件，只监听 keyPressed 的自定义文本框收不到；SDL 路径 `CallbackBridge.sendChar` 与 `SDLInputConnection.sendKeyEvent` 只发按键、不发 SDL 文本事件，只在文本事件插入的输入框收不到；SDL 输入连接还缺剪贴板粘贴动作（基类直接返回 false 被吞）、多行粘贴在 `updateText` 里被当回车。修复：IME 提交文本按实体键盘完整转发（按键按下 → 字符/文本 → 按键抬起；`TouchCharInput.glfwKeycodeForChar`/`needsShiftForChar` 纯逻辑映射 + 单测，中文等无对应键仍只发字符，JAR/AWT 不变）；`SdlTextSender.sendChar` 补按键按下/抬起；`CallbackBridge.sendChar` SDL 分支补 `onNativeTextInput`（与 `sendKeycode` 对齐）；`SDLInputConnection` 补按键事件文本提交、粘贴动作读剪贴板提交、多行粘贴去换行整段提交。原版 EditBox 只在 charTyped/文本事件插入，不会重复。无新增用户可见文案，官网未加未发版宣传。真机复现：进服务器登录插件密码 UI，点切换输入法后打字与粘贴各试一次。
+- **低配一键模式 + 报错词典扩面 + 正版登录优先（2027-01-02，分支 `feat/low-spec-error-dict-login-20270102`，随 28.9.10 测试版发布、未真机验证，正式版仍为 28.9.9）**：低配开关在设置 → 游戏设置，`LowSpecMode`（ZyNova 原创 `setting/`）开启先快照原设置（动画/节日效果/背景模糊/分辨率/全局渲染器/内存，单行编码存 `lowSpecSnapshot`）再套预设（关动画与节日效果、模糊清零、分辨率降到 50% 只降不升、渲染器换 GL4ES、内存压到 2048MB 只压不抬），关闭按快照恢复且开启期间用户改过的项不覆盖，快照损坏时只清标记不乱改；实例级单独设置不受影响。报错词典：`CrashAnalyzer` 规则表扩面（网络/证书/登录过期/磁盘满/权限/文件不存在/校验不一致/原生库/Vulkan/着色器/加载器版本不匹配/栈溢出），`ErrorDictionary` 为全局统一入口，崩溃页与 `ErrorViewModel` 全局错误弹窗共用，本地无网可用；AI 只兜底词典未命中（命中不推、未命中才提示可主动粘贴询问，不自动联网）。正版登录优先。纯逻辑单测 `LowSpecModeTest`/`ErrorDictionaryTest`/`AdvancedAuthGateTest`。文案中英日，文档中英（usage 低配节 + crash-analyzer 扩面节，写明未随正式版发布；文档篇数不新增页），官网未加未发版宣传。
+- **整合包医生 + 服务器雷达（2027-01-02，分支 `feat/modpack-doctor-server-radar-20270102`，随 28.9.10 测试版发布、未真机验证，正式版仍为 28.9.9）**：本地导入在 `ModpackImporter` 解析成功后、构建安装任务前跑 `ModpackDoctor.check(packDir)`（ZyNova 原创模块 `game/download/modpack/doctor/`），报告经 `ModpackImportViewModel.doctorReport` 在 MainActivity 顶层弹窗，用户继续/取消，取消走 `DoctorRejectedException` 按取消记历史不算失败；体检识别 Modrinth/CurseForge/MultiMC/MCBBS 清单、推断 Java、查重复/缺失/坏链接，链接探活并发 8、最多 60 条、单条 5 秒、整体 30 秒封顶，单条失败只记该条；在线下载整合包不走体检。服务器雷达在现有 `ServerListScreen` 上加：刷新改整排批量 ping（`ServerRadar` 纯逻辑，并发 8、单台 6 秒，`ServerData.load(timeoutMillis)`），行内新增服务器版本，排序模式默认/延迟/人数/最近/名称（最近用 `ServerLastPlayedStore`），ping 回来自动重排，进服仍走 quickPlay。纯逻辑单测 `ModpackDoctorTest`/`ServerRadarTest`。文案中英日，文档中英（install-modpack 体检节 + usage 服务器雷达节；文档篇数固定 87 不新增页），官网未加未发版宣传。
+- **导入整合包卡下载修复（2027-01-01，已合并 main，随 28.9.10 测试版发布）**：修复导入整合包卡在下载界面：模组链接解析逐个加 30 秒超时，单个解析失败/超时只记该模组失败、不再拖死整体导入，解析阶段显示已解析/总数进度；此前 CurseForge 等来源链接解析连不上时会长时间停在下载界面无反馈。已合并 main（PR #161），随 28.9.10 测试版发布、未真机验证，正式版仍为 28.9.9。
+- **崩溃兜底换渲染器 + 一键诊断包（2027-01-02，分支 `feat/crash-fallback-diagnostic-20270102`，已合并 main（PR #165）、随 28.9.10 测试版发布、未真机验证，正式版仍为 28.9.9）**：游戏退出时把实例名与本次实际渲染器（无账号字段的快照）传到崩溃页；判定为渲染器相关或未知图形崩溃时出现「换一个渲染器重试」，按既有回退顺序选下一个没试过的、同实例最多重试 2 个，只排队一次性覆盖不写回用户设置，回主界面走正常启动流程；明确非渲染器崩溃不提供入口。崩溃页「一键诊断包」把脱敏后的游戏日志、最近启动器日志、实例摘要（MC / 加载器 / Java / 渲染器 / 内存 / 模组清单）与分析结论打成 zip 走系统分享，不含账号令牌 / AI 密钥 / 签名。应用内文案中英日齐全，用户文档中英同步（官网文档随源文件同步，日语站文档落英文版）；未把未发版功能写成已上线。
+- **日语站翻译修正（2026-12-27，已完成并上线，未发版）**：按日本用户反馈修正 `website/src/i18n/ja.ts` 与 `i18n/ja/README.md` 七处日语表述（独自開発／開発・維持／Terracotta（テラコッタ）／ゲームスペースへのショートカット／注意事項の確認／公開されているプラグインはまだ0件／Issueを作成して報告する・公式の配布元）。已推送部署、线上生效（历史记录）。
+- **装机量庆祝公告（2026-12-26，已完成并上线，未发版；历史记录）**：预计累计装机量 6,000+ 为维护者按各渠道估算（非精确统计），80% 为 2026-12-27 对 300 名用户的调查；官网中英日三语横幅与 README 五语徽章同步此口径，应用内公告此后已多次换版（以仓库根与官网镜像两份 `announcement.json` 现行内容为准）。
+- **文档/官网全修与日语站（2026-12-26，已完成并上线，未发版；历史记录）**：22 个语言介绍页工坊口径更正为当前 0 条、插件 API v2 随 28.9.0 正式版（逐语言本地化）；官网新增站内日语站 `/JA/`（`website/src/i18n/ja.ts` 整站文案，AI 翻译待母语者校对），中文/English/日本語三选一同处顶栏与页脚切换，根路径按浏览器语言判定（ja→日语、en→英文、其余中文，路径前缀优先）；日语站用户文档落英文文档并注明，更新说明注明中文原文；sitemap/hreflang 加日语。官网与 README 主界面/渲染器截图换 28.9.0 真机图（圆形启动按钮、6 渲染器列表），新增 Vulkan 驱动截图，图注删「旧版」说法。版本分支计数统一 93 条（2.5–28.9.0）；`website/package.json` 许可证字段改 `SEE LICENSE IN ../LICENSE`（GPL-3.0 + 第七条附加条款无准确 SPDX 表达式）；AGENTS Release 清单补 28.5.7 仅分支未发布、上一正式版更正 28.8.0。已推送部署，日语站 `/JA/` 已上线；此后官网 2026-12-27 重新设计、2027-01-01 十条自查修复，现行形态见下文官网小节。
 
 > 本文档供任何接手者（人类或 AI）快速理解项目现状并继续开发。请先完整阅读再动手。
 >
@@ -64,7 +71,7 @@
 | 文件 | 内容 |
 |---|---|
 | `docs/README.md` | **中英双语文档入口**（跳转到 `docs/zh/` 或 `docs/en/`） |
-| `docs/zh/README.md` / `docs/en/README.md` | 中文 / 英文总索引，各列 85 篇，文件名一一对应 |
+| `docs/zh/README.md` / `docs/en/README.md` | 中文 / 英文总索引，各列 86 篇，文件名一一对应 |
 | `docs/{zh,en}/install.md` / `first-launch.md` / `choose-apk.md` | 安装、首次启动、安装包说明（官网只链通用包，分架构包在 Release 资产） |
 | `docs/{zh,en}/usage.md` / `install-*.md` / `export-modpack.md` | 日常使用、游戏/模组/整合包/资源/光影/存档、导出 |
 | `docs/{zh,en}/music-player.md` | 内置音乐播放器（#77，28.2.3 起） |
@@ -80,14 +87,14 @@
 
 ### 官网与国内镜像（2026-12 起）
 
-- 官网 2026-12-22 改版为高级简约风深色沉浸（星星巡游一镜到底：星芒随滚动归位左上角 logo、固定手机框依次切换 4 张真实截图配说明、更新日志折叠；纯色无渐变/光斑/毛玻璃/描边巨字，GSAP ScrollTrigger + MorphSVG，prefers-reduced-motion 静态呈现，下载常驻）。官网源码在 `website/`（React + TypeScript + Vite，HashRouter，`base='/ZyNova/'`），不在 APK 里，**不进 APK 构建**。
+- 官网现行形态（2026-12-27 重新设计，2027-01-01 十条自查修复）：首屏直接给真实截图证据 + 一个主下载按钮，按用途选、实验性功能单独框、完整对比表折叠；纯色无渐变/光斑/毛玻璃，Star 按钮无表情符号，`scrollbar-gutter: stable` 预留滚动条，手机端顶栏不粘顶（不压卡片）、顶栏下载降为普通按钮（同屏只突出首屏主下载），截图说明在图下（figcaption）。2026-12-22 的星星巡游/GSAP 钉住巡游形态已删除，不要再按旧形态描述或恢复。官网源码在 `website/`（React + TypeScript + Vite，HashRouter，`base='/ZyNova/'`），不在 APK 里，**不进 APK 构建**。
 - 线上：
-  - 主站 **<https://zzy89216-gif.github.io/ZyNova/>**：根路径默认中文（项目主语言为中文），`/EN/` 英文、`/zh-CN` 中文；
+  - 主站 **<https://zzy89216-gif.github.io/ZyNova/>**：根路径按浏览器语言判定（ja→日语、en→英文、其余中文，路径前缀优先），`/EN/` 英文、`/JA/` 日语、`/zh-CN/` 中文；
   - 国内镜像 **<https://zynova-launcher.pages.dev/>**（Cloudflare Pages）：根路径默认中文，`/EN/` 英文。
   - 两站由同一个 `.github/workflows/website.yml` 部署：推 `main` 且改动 `website/**` 时，先构建 GitHub Pages 版本，
     再用 `base=/` 构建一份（带 `VITE_DEFAULT_LANG=zh-CN`）发布到 Cloudflare Pages。
-- 文案在 `website/src/i18n/zh.ts` / `en.ts`（`en.ts` 以中文 dict 为类型，漏 key 编译失败）；页面图片用 `asset()` 拼 base。
-- `scripts/postbuild.mjs` 生成 `EN/`、`zh-CN/`、`404.html` 入口页；镜像构建也要跑一遍。
+- 文案在 `website/src/i18n/zh.ts` / `en.ts` / `ja.ts`（三语 key 对齐，漏 key 编译失败）；页面图片用 `asset()` 拼 base。改文案三语一起改。
+- `scripts/postbuild.mjs` 生成 `EN/`、`JA/`、`zh-CN/`、`404.html` 入口页；镜像构建也要跑一遍。
 - 介绍页链接规则：**中文介绍页**（`README.md`、`i18n/zh-Hant/README.md`）指向国内镜像；**其他语言**（含 `README_EN.md`）指向 GitHub Pages 主站。项目主语言为中文，`README.md` 为中文主版、英文版为 `README_EN.md`。
 - 密钥：`CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` 只存在 GitHub Actions Secrets（加密），仓库无明文；
   维护者日常只需提供 **GitHub Token**（推送用）即可，推送后两站自动更新。
@@ -96,11 +103,11 @@
   验证值只存在 Actions Secrets（`GOOGLE_SITE_VERIFICATION` / `GOOGLE_VERIFICATION_FILE` 镜像，`*_MAIN` 主站），
   不写进代码/文档；验证文件在 `website/scripts/google-verification/`。**清理时绝对不要删除这些验证文件、meta 与构建逻辑。**
 - 每次发版同步清单见 `AGENTS.md` 第四节第 7 步（releases.ts → i18n → 截图 → 推送 → 两站自动发布 → 验证）。
-- 官网视觉改版预览（2026-12-24，克制容器/单蓝/留白方向）已由维护者否决并撤回，**保持 2026-12-22 定版不动**；不要未经维护者重新拍板再推视觉改版。
+- 官网视觉改版预览（2026-12-24）当时撤回；2026-12-27 维护者重新拍板重新设计并已上线（见上），此后未经维护者拍板不要再推视觉改版。
 
 ## 版本基线说明（重要）
 
-- 最新正式版 **28.9.0**（2026-12-26，自 28.8.0 以来测试版内容转正，版本行真机确认修复）；上一正式版 28.8.0；最近测试版 **28.8.8**（内容已转正）；28.8.7 与 28.8.6 测试版版本行修复均未生效（真机仍空白）、工坊上架说法已更正；28.8.5 测试版全面核查收尾/年龄门禁修复/库清单补齐；28.8.4 测试版插件 API v2 入口卡片/下载镜像/启动参数钩子、Starling 示范插件独立仓库；28.8.3 测试版启动区移植 ZL2 界面并移除圣诞帽与 Starling 内置；28.8.2 测试版曾真内置 Starling（28.8.3 已移除）；28.8.1 未发布（无 Release，内容并入 28.8.2）：自 28.7.5 以来全部更新转正（开场页、新版主界面、人物模型预设音效、插件系统与首界面接管、插件搜索、工坊下架至 0 条、6 个渲染器 + 3 个 Vulkan 驱动、删自动迁移 MobileGlues、上游 Zalith Launcher 2 同步、全架构发版 6 资产、文档简化），完整清单见 `meta/CHANGELOG.md` 28.8.0 节。本轮修复：①Vulkan 驱动卡与系统驱动开关在渲染设置常显（紧跟渲染器卡，非 Vulkan 渲染器明示不生效，版本级保持常显），驱动列表为空时内置占位防御不崩；②新版主界面人物脱离背景卡裸站完整显示不裁切（相机距离 42、吃满列宽），账号/版本卡玻璃圆角，下方整宽大「启动游戏」按钮（唯一启动入口；圆形启动按钮是 28.8.3 测试版起的启动区移植），旧版不动；③「邦友的酒」按 Fold Craft Launcher 的 spin_jump 参数借鉴重做（坐姿抖动 + 匀速自转 0.75 圈/秒 + 果冻压扁同一动画，坐姿单独保留），点击弹跳默认开、短按触发、阻尼不越过原尺寸，切换动画先复位姿态。④启动崩溃修复：渲染器解析版本+设备能力双门控（26.3+ 不再选 MobileGlues、回退 Krypton→Ironized→GL4ES→MobileGlues），TryLaunch/启动流程/游戏进程异常转错误提示+日志，驱动只注入 Vulkan 路径、GPU 不匹配可靠回落系统驱动，Vulkan 检测失败降级，原生空守卫；未真机验证（26.4.1 实机启动、PanVK/PurpleVK/Turnip 原生加载、无 Vulkan 设备实验性兜底）。插件仍为实验性、协议未冻结，工坊当前 0 条（Starling Rust 版插件已下架、独立仓库已删除）。93 条版本分支（2.5–28.9.0，含 28.8.1 仅分支未发布，永不删）。文档中英各 85 篇。**未真机验证**：真机驱动入口与人物不裁切、「邦友的酒」视觉手感、Krypton Wrapper/MobileGL/PanVK/PurpleVK 实机启动、插件入口卡片与引擎拉起。云端编译、官网部署、Release 资产与版本分支均已完成。
+- 最新正式版 **28.9.0**（2026-12-26，自 28.8.0 以来测试版内容转正，版本行真机确认修复）；上一正式版 28.8.0；最近测试版 **28.8.8**（内容已转正）；28.8.7 与 28.8.6 测试版版本行修复均未生效（真机仍空白）、工坊上架说法已更正；28.8.5 测试版全面核查收尾/年龄门禁修复/库清单补齐；28.8.4 测试版插件 API v2 入口卡片/下载镜像/启动参数钩子、Starling 示范插件独立仓库；28.8.3 测试版启动区移植 ZL2 界面并移除圣诞帽与 Starling 内置；28.8.2 测试版曾真内置 Starling（28.8.3 已移除）；28.8.1 未发布（无 Release，内容并入 28.8.2）：自 28.7.5 以来全部更新转正（开场页、新版主界面、人物模型预设音效、插件系统与首界面接管、插件搜索、工坊下架至 0 条、6 个渲染器 + 3 个 Vulkan 驱动、删自动迁移 MobileGlues、上游 Zalith Launcher 2 同步、全架构发版 6 资产、文档简化），完整清单见 `meta/CHANGELOG.md` 28.8.0 节。本轮修复：①Vulkan 驱动卡与系统驱动开关在渲染设置常显（紧跟渲染器卡，非 Vulkan 渲染器明示不生效，版本级保持常显），驱动列表为空时内置占位防御不崩；②新版主界面人物脱离背景卡裸站完整显示不裁切（相机距离 42、吃满列宽），账号/版本卡玻璃圆角，下方整宽大「启动游戏」按钮（唯一启动入口；圆形启动按钮是 28.8.3 测试版起的启动区移植），旧版不动；③「邦友的酒」按 Fold Craft Launcher 的 spin_jump 参数借鉴重做（坐姿抖动 + 匀速自转 0.75 圈/秒 + 果冻压扁同一动画，坐姿单独保留），点击弹跳默认开、短按触发、阻尼不越过原尺寸，切换动画先复位姿态。④启动崩溃修复：渲染器解析版本+设备能力双门控（26.3+ 不再选 MobileGlues、回退 Krypton→Ironized→GL4ES→MobileGlues），TryLaunch/启动流程/游戏进程异常转错误提示+日志，驱动只注入 Vulkan 路径、GPU 不匹配可靠回落系统驱动，Vulkan 检测失败降级，原生空守卫；未真机验证（26.4.1 实机启动、PanVK/PurpleVK/Turnip 原生加载、无 Vulkan 设备实验性兜底）。插件仍为实验性、协议未冻结，工坊当前 0 条（Starling Rust 版插件已下架、独立仓库已删除）。93 条版本分支（2.5–28.9.0，含 28.8.1 仅分支未发布，永不删）。文档中英各 86 篇。**未真机验证**：真机驱动入口与人物不裁切、「邦友的酒」视觉手感、Krypton Wrapper/MobileGL/PanVK/PurpleVK 实机启动、插件入口卡片与引擎拉起。云端编译、官网部署、Release 资产与版本分支均已完成。
 - 版本号正常迭代：改动累积到可发布程度就升 `launcher_version_code` / `launcher_version_name`，然后正常发版；
 - 26.x / 27.x / 28.0.x 为内部迭代，未单独对外发布；需要追溯请看 Git 提交记录；
 - 对外文档里的版本号一律以 `modules/ZalithLauncher/gradle.properties` 为准，发版时同步 README / CHANGELOG / HANDOFF。
@@ -113,12 +120,18 @@
 
 ## 二、当前版本与进度
 
+### 28.9.10 测试版（Simple Voice Chat 安卓适配，实验性）
+
+- 背景：Simple Voice Chat 官方不支持安卓，桌面 Linux 原生库在安卓上报 `libm.so.6`；其本体与 opus4j / rnnoise4j / speex4j 无许可证文件（保留所有权利），ZyNova 不能分发或改编其原生库。客户端配置 `use_natives=false` 时走纯 Java Opus、关降噪 / 自动增益 / 录音，避免原生库崩溃。麦克风 / 扬声器靠第三方 Android Audio Shim（Modrinth，MIT，仅 arm64，AAudio 麦克风 + OpenSL ES 扬声器，用户把 jar 放进 mods 并在 SVC 设置里选麦克风源），ZyNova 不把第三方 jar 塞进仓库 / APK 分发。
+- 落点：纯逻辑 `modules/ZyNova/.../game/voicechat/VoiceChatAndroidCompat.kt`（检测按模组 ID + 官方文件名、附属模组与已禁用文件不误判；配置改写保留其它键与注释、已是 false 不动文件、文件不存在创建只含 `config_version=1` + `use_natives=false` 的最小配置）+ 单测 `VoiceChatAndroidCompatTest`；`LauncherElements` 启动前只扫 mods 文件名、缺 Shim 弹中英日引导（去 Modrinth 或仍然启动，点弹窗外不误触）；`GameLaunchFlow` 共用 TouchController 的模组扫描按 ID 做配置准备，失败只记日志照常启动；麦克风权限沿用 `VMActivity` 进入游戏前的既有申请。用户文档中英 `docs/zh|en/usage.md` 语音节同步，官网不加未发版宣传。
+- 未真机验证：SVC 在 ZyNova 里实际加载、最小配置被模组补全、Shim 麦克风 / 扬声器与选麦克风源后的通话效果、arm64 以外设备的表现。随 28.9.10 测试版发布，正式版仍为 28.9.9。
+
 **当前版本：28.8.0**（`launcher_version_code=2880000`，**正式版**，`prerelease=false`）；上一正式版 **28.7.5**（`287500`），28.7.12/28.7.11 为测试版保留不删
 
 ### 28.7.11 测试版（预发布，开场页/新版启动卡片/工坊清理/上游同步）
 
 - 2026-12-25，Release 勾选预发布（`prerelease=true`），tag `v28.7.11`；正式版仍 28.7.5。
-- 28.8.0 内容（`launcher_version_code=2880000`，**正式版**，2026-12-25，`prerelease=false`；上一正式版 28.7.5）：自 28.7.5 以来全部更新转正（开场页、新版主界面、人物模型预设音效、插件系统与首界面接管、插件搜索、工坊下架至 0 条、6 个渲染器 + 3 个 Vulkan 驱动、删自动迁移 MobileGlues、上游 Zalith Launcher 2 同步、全架构发版 6 资产、文档简化），完整清单见 `meta/CHANGELOG.md` 28.8.0 节。本轮修复：①Vulkan 驱动卡与系统驱动开关在渲染设置常显（紧跟渲染器卡，非 Vulkan 渲染器明示不生效，版本级保持常显），驱动列表为空时内置占位防御不崩；②新版主界面人物脱离背景卡裸站完整显示不裁切（相机距离 42、吃满列宽），账号/版本卡玻璃圆角，下方整宽大「启动游戏」按钮（唯一启动入口；圆形启动按钮是 28.8.3 测试版起的启动区移植），旧版不动；③「邦友的酒」按 Fold Craft Launcher 的 spin_jump 参数借鉴重做（坐姿抖动 + 匀速自转 0.75 圈/秒 + 果冻压扁同一动画，坐姿单独保留），点击弹跳默认开、短按触发、阻尼不越过原尺寸，切换动画先复位姿态。插件仍为实验性、协议未冻结，工坊当前 0 条。93 条版本分支（2.5–28.9.0，含 28.8.1 仅分支未发布，永不删）。文档中英各 85 篇。**未真机验证**：真机驱动入口与人物不裁切、「邦友的酒」视觉手感、Krypton Wrapper/MobileGL/PanVK/PurpleVK 实机启动、插件入口卡片与引擎拉起。云端编译、官网部署、Release 资产与版本分支均已完成。
+- 28.8.0 内容（`launcher_version_code=2880000`，**正式版**，2026-12-25，`prerelease=false`；上一正式版 28.7.5）：自 28.7.5 以来全部更新转正（开场页、新版主界面、人物模型预设音效、插件系统与首界面接管、插件搜索、工坊下架至 0 条、6 个渲染器 + 3 个 Vulkan 驱动、删自动迁移 MobileGlues、上游 Zalith Launcher 2 同步、全架构发版 6 资产、文档简化），完整清单见 `meta/CHANGELOG.md` 28.8.0 节。本轮修复：①Vulkan 驱动卡与系统驱动开关在渲染设置常显（紧跟渲染器卡，非 Vulkan 渲染器明示不生效，版本级保持常显），驱动列表为空时内置占位防御不崩；②新版主界面人物脱离背景卡裸站完整显示不裁切（相机距离 42、吃满列宽），账号/版本卡玻璃圆角，下方整宽大「启动游戏」按钮（唯一启动入口；圆形启动按钮是 28.8.3 测试版起的启动区移植），旧版不动；③「邦友的酒」按 Fold Craft Launcher 的 spin_jump 参数借鉴重做（坐姿抖动 + 匀速自转 0.75 圈/秒 + 果冻压扁同一动画，坐姿单独保留），点击弹跳默认开、短按触发、阻尼不越过原尺寸，切换动画先复位姿态。插件仍为实验性、协议未冻结，工坊当前 0 条。93 条版本分支（2.5–28.9.0，含 28.8.1 仅分支未发布，永不删）。文档中英各 86 篇。**未真机验证**：真机驱动入口与人物不裁切、「邦友的酒」视觉手感、Krypton Wrapper/MobileGL/PanVK/PurpleVK 实机启动、插件入口卡片与引擎拉起。云端编译、官网部署、Release 资产与版本分支均已完成。
 - 未同步/不移植：内容管理器保持不动、快捷 Addon 下载不同步、音乐播放器不移植（保持原样）；上游未同步项与原因见 CHANGELOG 28.7.11 节。
 - 插件搜索（发版前紧急补）：已安装/工坊列表各一关键词搜索框，实时过滤、多关键词 AND、不分大小写，× 清空、无结果明示；逻辑 `plugin/PluginSearch.kt` 纯函数带单测 `PluginSearchTest`，搜索框走 OwnOutlinedTextField + cardShape（launcherCornerRadius）。
 - 待云端编译验证（本地无 Java）；版本分支 `release/v28.7.11` 随发版提交建、永不删。
@@ -133,7 +146,7 @@
   公告通知（`announcement.json`，always/once、点空白退出、特殊字体与受限 HTML）。
 - 工坊多镜像源链（pages.dev/GitHub Pages/jsDelivr 单文件/raw/API 兜底）+ 本地缓存，
   投稿仍一插件一 JSON；投稿硬规矩与仓库命名规范写进插件开发文档，CI 校验。
-- 版本分支：93 条 `release/v版本号`（2.5–28.9.0，含 28.8.1 仅分支未发布）永不删，规则见 AGENTS 第四节第 4.5 步，
+- 版本分支：103 条 `release/v版本号`（2.5–28.9.10，含 28.8.1 仅分支未发布）永不删，规则见 AGENTS 第四节第 4.5 步，
   清单见 `docs/zh/version-history.md`。
 - 未验证：Python Chaquopy 真机集成、皮肤自转与手势冲突、`game_exited` 跨进程送达。
 
@@ -3978,7 +3991,7 @@ surface 重建后渲染状态未恢复、窗口引用计数多算）；
   （Discovery/Manager/Registry/TrustStore/Auth/Models）+ 管理页
   `ui/screens/content/settings/PluginSettingsScreen.kt`（设置左侧栏「插件」）
   + 主页卡片区 `CardHomePage.PluginCardsSection` + 主题接入 `Theme.kt`。
-- 文档 `docs/zh|en/plugin.md`（中英成对，现各 85 篇），示例 `examples/plugin-sample/`
+- 文档 `docs/zh|en/plugin.md`（中英成对，现各 86 篇），示例 `examples/plugin-sample/`
   （不纳入主构建）。README 中英已加一行，23 语言介绍页未同步。
 - 文档口径对齐（2026-12-24 全面审查低危·文档一致性）：能力按
   `CAPABILITIES` 声明门控（home_card/theme/page/events，未声明拒绝或
@@ -4299,7 +4312,7 @@ Gradle 源集已指向三类目录。资源、原生库、jar/aar 等非源码�
    81→84、check_docs 计数同步），中文最详细、英文核心，
    开头标注 28.7.10 测试版起（实验性）、正式版 28.7.5 不含。
    （开发期推送 main 曾因 HTTPS 认证失败阻塞，其后已推送合并，
-   功能代码随 28.7.10 进 main。）文档现中英成对 85 篇。
+   功能代码随 28.7.10 进 main。）文档现中英成对 86 篇。
    文档内 JSON 完整示例可解析、Python 完整示例经桌面执行器实跑。
 
 ### 插件仓库命名规范（2026-12-24 定，CI 已落校验）
@@ -4450,3 +4463,39 @@ font 字段 + font-family 引用段，单独用时把 body 换成一段
 - 插件 API v2（隐私除外）：十个界面面在页面底部渲染插件入口卡片，条目/引擎/领域扩展为入口卡片（不接入宿主对应系统）；下载镜像与启动参数钩子真进链路（高风险）；密钥不经协议提供。随 28.8.4 测试版发布，正式版不含。
 
 - Starling Rust 版示范插件：`examples/starling-rust-plugin/` 用插件接口注册 starling 引擎（下载页入口）、数据独立 ZyNova/Starling/、账号只用 logged_in 布尔不读密钥、许可证声明免费无广告；仓库不含 Starling 本体、CI 构建时下载校验后内嵌进插件包，本体不恢复内置，未真机验证。随 28.8.4 测试版发布（示范工程随仓库分发）。
+
+- 发版清单：版本更新同步 GitHub 个人主页（Profile README 版本、项目状态与下载入口），全中文定版。
+
+> 更新提醒：本仓库更新（发版、版本或项目状态变化）时，记得同步更新 zhou 的 GitHub 个人主页（`zzy89216-gif/zzy89216-gif` Profile README）。
+
+- Discord 游戏状态（实验性，2027-01-01 接入）：官方 Social SDK 免认证 Rich Presence，显示 Playing ZyNova Launcher + Minecraft 版本 + 时长，按钮只跳官网与 GitHub，服务器地址默认不显示；28.9.6 真机崩溃（SDK 未调 setEngineActivity 初始化、Context 为空异步 NPE）已修，28.9.7 真机游戏内 Playing 正常、主界面发呆没显示且状态卡无大图，已修随 28.9.8 测试版发布，未真机验证，等维护者真机测试后转正式版。状态两档：主界面/其他界面「正在 ZyNova Launcher 发呆」，游戏 Playing + 版本时长，退出回发呆、关应用清除。⚠️ 初始化铁律：创建 Client 前必须反射调 DiscordSocialSdkInit.setEngineActivity(activity) 且主线程执行，异步异常 try/catch 兜不住。⚠️ 状态类型铁律（28.9.7 发呆不显示根因）：两档都必须用 ActivityTypes::Playing，SDK 头文件明说只有 Playing 真正相关，CustomStatus(4) 是用户自定义状态、应用经 RPC 发不渲染；发呆文案放 details + StatusDisplayType=Details。退出游戏 VMActivity.onDestroy 必须调 backToIdle() 不能 stop()（onDestroy 在 MainActivity.onResume 之后，清状态会抹掉发呆）。大图代码传资产名 logo 正确，无图是后台 Art Assets 未上传命名 logo 的 1024x1024 图标，维护者后台上传后生效（可能延迟）。⚠️ 跨进程铁律（28.9.8 真机退出游戏回发呆不显示根因）：游戏在 :game 独立进程，单例/inGame 每进程各一份互不可见；状态只归主进程管，主进程 onResume 无条件补挂发呆，游戏进程退出 backToIdle() 必须什么都不做、绝不能 stop() 清状态（onDestroy 在 MainActivity.onResume 之后，清掉抹掉发呆；游戏进程 lastIdleActivity 恒 null）。图标大图直接传官网图标 https URL（https://zzy89216-gif.github.io/ZyNova/icon.png），不依赖后台 logo 资产。按钮自己资料页看不到是 Discord 规则、别人能看到，代码不改。28.9.9 正式版已含以上修复。SDK 私有仓注入全套见下节。
+
+### Discord Social SDK 私有仓注入（实验性游戏状态，2027-01-01 落地）
+
+> ⚠️ 这一套很容易出问题，改之前先读完本节。核心红线：**SDK 本体禁止进任何公开仓库**（Discord Social SDK Terms 禁止再分发 SDK 二进制；只能随应用成品分发）。源码里只有集成代码（原生桥、Kotlin 开关、CI 注入脚本），没有 SDK 文件。
+
+- **SDK 放哪**：私有仓库 `zzy89216-gif/zynova-private-assets`（private，别人看不到）根目录的 `discord-sdk.zip`，zip 里只放一个文件 `discord_partner_sdk.aar`（release 版）。当前版本 Social SDK 1.11.25943（2026-12-17 发布），aar 约 29MB。
+- **构建怎么拿到**：CI 的 `Fetch Discord Social SDK (optional)` 步骤用只读 deploy key 拉私有仓。两仓（ZyNova、zynova-Rust）Actions secret 名：`PRIVATE_ASSETS_DEPLOY_KEY`（只读部署私钥，公钥在私有仓 Deploy keys）、`DISCORD_SDK_SHA256`（zip 的 SHA256 校验值，构建时 `sha256sum -c` 钉死，值只存 secret、不写进文件/日志）；`DISCORD_SDK_URL` 是旧的无认证地址兜底，现行不用、保持为空。secret 值绝不写进仓库、文档或聊天。
+- **注入后放哪**：CI 解压 zip，把 `discord_partner_sdk.aar` 复制到 `modules/ZalithLauncher/libs/`（Rust 仓是 vendored 的 `upstream/zynova/modules/ZalithLauncher/libs/`，由 `scripts/patch_upstream.py` 注入桥代码，**不要直接改 vendored 目录、不要推回原版**）。`build.gradle.kts` 检测到该 aar 才置 `DISCORD_SDK_AVAILABLE=true` 并编译原生桥 `discord_bridge.cpp`（Android.mk 里 `import-module,prefab/discord_partner_sdk`）。
+- **头文件路径（2027-01-01 真踩过）**：aar 的 prefab 头文件在 `prefab/modules/discord_partner_sdk/include/discordpp.h`，include 目录直接导出，所以桥代码写 `#include <discordpp.h>`，**不是** `<discord_partner_sdk/discordpp.h>`——写错会在原生编译报 `fatal error: 'discord_partner_sdk/discordpp.h' file not found`，两仓同因。`DISCORDPP_IMPLEMENTATION` 必须在 include 前定义且全工程只定义一次。
+- **异常开关（2027-01-01 真踩过）**：ndk-build 默认 `-fno-exceptions`，桥代码用了 try/catch，Android.mk 的 `zynova_discord` 模块必须带 `LOCAL_CPPFLAGS += -std=c++17 -fexceptions`（Rust 仓在 `scripts/patch_upstream.py` 注入的 Android.mk 段里），少了报 `cannot use 'try' with exceptions disabled`。
+- **没 SDK 时**：私有仓没有 zip、secret 没配、或本地构建，都自动跳过注入，`DISCORD_SDK_AVAILABLE=false`，游戏状态功能自动关闭，构建照常出包。不要为了本地能编就把 aar 提交进仓库。
+- **全架构直接带（维护者 2027-01-01 定）**：SDK 全部 ABI（arm64-v8a / armeabi-v7a / x86 / x86_64）直接怼进包，不要为了省体积裁任何架构；分架构包带对应架构、通用包带全部（splits 配置含四架构 + universal，无 abiFilters 过滤；2027-01-01 真构建原生桥四架构均编译通过）。包体积实测：全部 APK 产物合计比无 SDK 时大约 31MB，Rust arm64 包大约 4MB。
+- **包体积影响**：aar 含 4 个 ABI 的 `libdiscord_partner_sdk.so`（arm64 约 8.4MB、v7a 约 5.4MB、x86 约 9.5MB、x86_64 约 9.0MB，未压缩），通用包预计增大约 30MB 量级、分架构包每包约 5–9MB 量级（APK 内压缩后更小，实测以构建产物为准）。发版前评估通用包体积，必要时考虑只给分架构包带 SDK。
+- **SDK 更新换新版步骤**：① 维护者登录 Discord 开发者后台 → ZyNova Launcher 应用 → 左侧「游戏」→ Social SDK「下载」，下最新版 C++ 大包（约 750MB，没有单独安卓包；首次需先填「快速开始」表单才解锁下载）；② 解压后取 `discord_social_sdk/lib/release/discord_partner_sdk.aar`（约 29MB），**千万别拿 `lib/debug/` 里的同名文件（约 280MB，调试版不能用）**；③ 把 aar 单独打成 `discord-sdk.zip`（zip 根目录就是 aar 本身），覆盖私有仓根目录同名文件；④ 算新 zip 的 SHA256，更新两仓 `DISCORD_SDK_SHA256` secret（GitHub 仓库 Settings → Secrets and variables → Actions，或用 API 加密写入）；⑤ 手动触发两仓构建验证：日志出现 `Discord SDK injected` 且校验 `OK`、原生桥编译过、产物包体积符合预期；⑥ 真机装 Discord 并登录，启动游戏看状态显示、退出清除。换版只动私有仓和 secret，不动公开仓代码（除非 SDK API 变了要改桥）。
+- **常见故障排查**：
+  - 日志 `Discord SDK not supplied`：私有仓没有 zip，或 `PRIVATE_ASSETS_DEPLOY_KEY` 没配/被删，或 deploy key 被私有仓移除。查 secret 是否存在、私有仓根目录文件名是否为 `discord-sdk.zip`。
+  - `sha256sum` 校验失败：zip 换过但 secret 没同步更新，或上传的 zip 与算校验的不是同一个文件。重算 SHA256 并更新两仓 secret。
+  - `discordpp.h file not found`：头文件路径写错，见上（`<discordpp.h>`）。
+  - 原生桥 API 编译错误：SDK 大版本升级改了 API，对照新版 aar 里 `discordpp.h` 的签名改桥代码，两仓桥（原版 `modules/ZalithLauncher/src/main/jni/discord_bridge.cpp`、Rust `android/discord/discord_bridge.cpp`）要同步改。
+  - 状态不显示但构建正常：先确认包是带 SDK 的官方构建（`DISCORD_SDK_AVAILABLE=true`），手机装了 Discord 并已登录，设置里「Discord 游戏状态（实验性）」开关开着；大图资产名 `logo` 需在 Discord 后台 Rich Presence Art Assets 上传，未上传不阻塞文字状态。
+  - 时间戳单位：官方文档秒/毫秒说法冲突，桥代码暂按毫秒传，真机计时不对改秒。
+- **账号与密钥**：Application ID 是公开编号，写在 `DiscordPresence.kt`；Client Secret / Bot Token / Public Key 本功能都用不到，绝不写进仓库或聊天。免认证 Rich Presence 不拿用户令牌、不绑账号。
+- **状态**：注入管道与校验已于 2027-01-01 真构建验证（日志 `Discord SDK injected`、校验 OK）；真机状态显示未验，发版前必须真机验。
+
+- 2027-01-01 贡献者具名名单已删除（不能实时同步，维护者定）：README 五语只保留 contrib.rocks 自动头像图（URL 带 max=50&columns=10 强制刷新缓存），新贡献者靠自动图显示，不要再加具名文字名单。
+
+
+- Simple Voice Chat 安卓原生库（2027-01-02，未发版未真机）：自编 arm64 libopus/RNNoise/SpeexDSP/LAME 3.100+minimp3 + 原创 JNI 桥，启动前换进模组 jar 并备份原包，成功 use_natives=true（降噪/自动增益/MP3 录音）、失败回退 false；RNNoise 剥离 float 权重走 int8 量化，约 5.4 MB → 1.4 MB。LGPL 许可证与源码/重链接说明、重编脚本在 modules/ZyNovaSimpleVoiceChat/（2027-01-02 从 modules/ZyNova/voicechat-natives/ 迁出单独成家，JNI 桥源码、build.sh、strip_float_weights.py 与 licenses/ 五份许可证原文随迁，build.sh 输出路径改 ../ZalithLauncher/...；四个 .so 仍在 modules/ZalithLauncher/src/main/jniLibs/arm64-v8a/ 打包位，启动器侧 VoiceChatAndroidCompat.kt 仍在 modules/ZyNova/ 原创覆盖层；新目录 README 逐库标清 Opus/RNNoise/SpeexDSP BSD-3-Clause、LAME LGPL-2.0-or-later、minimp3 CC0-1.0、JNI 桥 GPL-3.0+第七条、SVC 本体无许可证保留所有权利且未复制其代码与原生库仅接口兼容；THIRD_PARTY_NOTICES 双份与 docs 中英 licenses/usage 同步补语音四库条目）。未发版、未真机验证。
+
+- 仓库结构优化（2027-01-02，未发版）：不搬任何目录。补 `modules/README.md`（主线/溯源三层/独立一家分清）、`meta/README.md`（维护资料索引与冲突准绳）、`examples/README.md`（示例边界）；`meta/REPO_MAP.md` 补齐溯源三层、`examples/`、`plugins/`、`announcement.json`、`NOTICE`/`robots.txt`、`meta/patches/` 与改动同步表；根工程名 `rootProject.name` 由 ZalithLauncher 改 ZyNova（主应用子项目 `:ZalithLauncher` 不变）；AGENTS.md 第三节功能清单与第七节历史决定原文迁 `meta/AGENTS_DETAILS.md` 瘦身，AGENTS 留标题与链接。溯源三层、meta 审计、根目录惯例文件、announcement.json、i18n 同仓全部保留原位。

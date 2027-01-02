@@ -11,8 +11,11 @@
  */
 package com.movtery.zalithlauncher.ui.control.input;
 
+import static android.content.Context.CLIPBOARD_SERVICE;
 import static android.content.Context.INPUT_METHOD_SERVICE;
 
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Context;
 import android.graphics.Rect;
 import android.os.Build;
@@ -39,8 +42,10 @@ import org.libsdl.app.SDLActivity;
  * This class is intended for sending characters used in chat via the virtual keyboard
  */
 public class TouchCharInput extends androidx.appcompat.widget.AppCompatEditText {
-    private static final int SHOW_RETRY_INTERVAL_MS = 50;
-    private static final int MAX_SHOW_RETRY = 80;
+    private static final int SHOW_RETRY_INTERVAL_MS = 150;
+    private static final int MAX_SHOW_RETRY = 27;
+    /** 窗口焦点短暂丢失（菜单 Dialog 关闭等）时延迟关闭，焦点回来就取消 */
+    private static final int FOCUS_LOSS_DISABLE_DELAY_MS = 600;
     private static final long ENTER_DEBOUNCE_MS = 120L;
 
     public TouchCharInput(@NonNull Context context) {
@@ -62,7 +67,14 @@ public class TouchCharInput extends androidx.appcompat.widget.AppCompatEditText 
     private String mSyncedText = "";
     private int mShowRetryCount = 0;
     private long mLastEnterTime = 0L;
+    /** 本轮唤起中键盘已经出现过；之后再消失视为用户主动收起，不再强行重弹 */
+    private boolean mImeWasVisible = false;
     private final Runnable mShowKeyboardRunnable = this::showKeyboardIfPossible;
+    private final Runnable mFocusLossDisableRunnable = () -> {
+        if (sActiveInput == this && !hasWindowFocus()) {
+            disableKeyboard();
+        }
+    };
 
     public void enableKeyboard() {
         if (SdlBridge.getSdlEnabled()) {
@@ -74,7 +86,9 @@ public class TouchCharInput extends androidx.appcompat.widget.AppCompatEditText 
         enable();
         mShowRetryCount = 0;
         mLastEnterTime = 0L;
+        mImeWasVisible = false;
         removeCallbacks(mShowKeyboardRunnable);
+        removeCallbacks(mFocusLossDisableRunnable);
         post(mShowKeyboardRunnable);
     }
 
@@ -86,18 +100,27 @@ public class TouchCharInput extends androidx.appcompat.widget.AppCompatEditText 
             scheduleShowRetry();
             return;
         }
+        // 先看键盘是否已经出来：出来过就停，用户随后主动收起也不再强弹。
+        // 旧逻辑是先 show 再立刻查可见性，insets 还没更新必然查不到，
+        // 于是每 50ms 重复 showSoftInput，部分输入法被反复打断、始终弹不稳。
+        if (isImeVisible()) {
+            mImeWasVisible = true;
+            return;
+        }
+        if (mImeWasVisible) {
+            return;
+        }
         requestFocus();
         InputMethodManager imm = getInputMethodManager();
         if (imm == null) {
             return;
         }
-        imm.showSoftInput(this, InputMethodManager.SHOW_IMPLICIT);
-        // showSoftInput 的返回值在部分 ROM 上不可靠（返回 true 但键盘不出来），
-        // 以窗口实际的 IME 可见性为准，确认没弹出来就继续重试
-        if (isImeVisible()) {
-            return;
-        }
+        // 这里是用户点输入法按钮的显式唤起，不能用 SHOW_IMPLICIT：
+        // 用户此前用返回键/下滑手势主动收起过键盘后，系统会压制
+        // SHOW_IMPLICIT，键盘死活不弹、非得再点一次才出来。
+        imm.showSoftInput(this, 0);
         if (Build.VERSION.SDK_INT < 30 && hasFocus() && imm.isAcceptingText()) {
+            mImeWasVisible = true;
             return;
         }
         scheduleShowRetry();
@@ -146,6 +169,7 @@ public class TouchCharInput extends androidx.appcompat.widget.AppCompatEditText 
 
     public void disableKeyboard() {
         removeCallbacks(mShowKeyboardRunnable);
+        removeCallbacks(mFocusLossDisableRunnable);
         if (SdlBridge.getSdlEnabled()) {
             SDLActivity.disableSDLEditKeyboard();
             if (sActiveInput == this) {
@@ -270,14 +294,30 @@ public class TouchCharInput extends androidx.appcompat.widget.AppCompatEditText 
     @Override
     public void onWindowFocusChanged(boolean hasWindowFocus) {
         super.onWindowFocusChanged(hasWindowFocus);
-        if (!hasWindowFocus && sActiveInput == this) {
-            disableKeyboard();
+        if (sActiveInput != this) {
+            return;
+        }
+        if (!hasWindowFocus) {
+            // 不要一丢焦点就立刻关闭：从游戏菜单点输入法时，菜单窗口
+            // 关闭会让本窗口短暂丢焦点，旧逻辑在此把刚唤起的输入框
+            // 直接关掉且无人重新唤起，键盘就永远弹不出来。
+            // 延迟关闭，焦点在延迟内回来则取消；真离开游戏仍会关。
+            removeCallbacks(mFocusLossDisableRunnable);
+            postDelayed(mFocusLossDisableRunnable, FOCUS_LOSS_DISABLE_DELAY_MS);
+        } else {
+            removeCallbacks(mFocusLossDisableRunnable);
+            if (!mImeWasVisible) {
+                mShowRetryCount = 0;
+                removeCallbacks(mShowKeyboardRunnable);
+                post(mShowKeyboardRunnable);
+            }
         }
     }
 
     @Override
     protected void onDetachedFromWindow() {
         removeCallbacks(mShowKeyboardRunnable);
+        removeCallbacks(mFocusLossDisableRunnable);
         if (sActiveInput == this) {
             sActiveInput = null;
         }
@@ -341,16 +381,33 @@ public class TouchCharInput extends androidx.appcompat.widget.AppCompatEditText 
                     return false;
                 }
                 String value = text.toString();
-                int newline = indexOfNewline(value);
-                if (newline < 0) {
+                if (indexOfNewline(value) < 0) {
                     return super.commitText(text, newCursorPosition);
                 }
-                boolean result = true;
-                if (newline > 0) {
-                    result = super.commitText(value.substring(0, newline), newCursorPosition);
+                // 粘贴多行文本（命令、坐标等）时旧逻辑只提交第一行、
+                // 直接回车并丢掉其余内容，看起来就是「粘贴不进去」。
+                // 与游戏本体一致：去掉换行、整段粘进去，不触发回车；
+                // 只有纯换行提交（部分输入法的回车键）才当回车处理。
+                String stripped = stripNewlines(value);
+                if (stripped.isEmpty()) {
+                    dispatchEnter();
+                    return true;
                 }
-                dispatchEnter();
-                return result;
+                return super.commitText(stripped, newCursorPosition);
+            }
+
+            @Override
+            public boolean performContextMenuAction(int id) {
+                // 部分输入法的剪贴板面板走 context menu 的 paste 动作，
+                // 基类处理失败时自己读剪贴板提交，避免粘贴被吞。
+                if (id == android.R.id.paste && !super.performContextMenuAction(id)) {
+                    String clipText = readClipboardText();
+                    if (clipText != null && !clipText.isEmpty()) {
+                        return commitText(clipText, 1);
+                    }
+                    return false;
+                }
+                return super.performContextMenuAction(id);
             }
 
             @Override
@@ -421,7 +478,29 @@ public class TouchCharInput extends androidx.appcompat.widget.AppCompatEditText 
         };
     }
 
-    private static int indexOfNewline(String value) {
+    /**
+     * 读取系统剪贴板文本。很多应用复制的是 text/html 或 Uri 型 ClipData，
+     * {@code getItemAt(0).getText()} 会拿到 null，必须 coerceToText 兜底。
+     */
+    private String readClipboardText() {
+        try {
+            ClipboardManager clipboard =
+                    (ClipboardManager) getContext().getSystemService(CLIPBOARD_SERVICE);
+            if (clipboard == null) {
+                return null;
+            }
+            ClipData clip = clipboard.getPrimaryClip();
+            if (clip == null || clip.getItemCount() == 0) {
+                return null;
+            }
+            CharSequence text = clip.getItemAt(0).coerceToText(getContext());
+            return text == null ? null : text.toString();
+        } catch (Exception ignored) {
+            return null;
+        }
+    }
+
+    static int indexOfNewline(String value) {
         for (int i = 0; i < value.length(); i++) {
             char c = value.charAt(i);
             if (c == '\n' || c == '\r') {
@@ -431,7 +510,7 @@ public class TouchCharInput extends androidx.appcompat.widget.AppCompatEditText 
         return -1;
     }
 
-    private static String stripNewlines(CharSequence text) {
+    static String stripNewlines(CharSequence text) {
         StringBuilder builder = new StringBuilder(text.length());
         for (int i = 0; i < text.length(); i++) {
             char c = text.charAt(i);
@@ -440,6 +519,51 @@ public class TouchCharInput extends androidx.appcompat.widget.AppCompatEditText 
             }
         }
         return builder.toString();
+    }
+
+    /**
+     * IME 提交字符对应的 GLFW 键码（无对应实体键返回 -1）。
+     * 游戏内自定义文本框（模组/插件独立 UI）不少只监听 keyPressed、
+     * 不监听 charTyped：IME 只发字符事件时键盘能唤出却打不进字。
+     * 转发时按实体键盘补齐按键按下/抬起 + 字符，两种文本框都能收到，
+     * 原版 EditBox 只在 charTyped 插入、不会重复。
+     * GLFW 可打印键码与 ASCII 一致（字母取大写键码）。
+     */
+    public static int glfwKeycodeForChar(char c) {
+        if (c >= 'a' && c <= 'z') return c - 'a' + 'A';
+        if (c >= 'A' && c <= 'Z') return c;
+        if (c >= '0' && c <= '9') return c;
+        switch (c) {
+            case ' ': return 32; // GLFW_KEY_SPACE
+            case '\'': case '"': return 39; // GLFW_KEY_APOSTROPHE
+            case ',': case '<': return 44; // GLFW_KEY_COMMA
+            case '-': case '_': return 45; // GLFW_KEY_MINUS
+            case '.': case '>': return 46; // GLFW_KEY_PERIOD
+            case '/': case '?': return 47; // GLFW_KEY_SLASH
+            case ';': case ':': return 59; // GLFW_KEY_SEMICOLON
+            case '=': case '+': return 61; // GLFW_KEY_EQUAL
+            case '[': case '{': return 91; // GLFW_KEY_LEFT_BRACKET
+            case '\\': case '|': return 92; // GLFW_KEY_BACKSLASH
+            case ']': case '}': return 93; // GLFW_KEY_RIGHT_BRACKET
+            case '`': case '~': return 96; // GLFW_KEY_GRAVE_ACCENT
+            case '!': return '1';
+            case '@': return '2';
+            case '#': return '3';
+            case '$': return '4';
+            case '%': return '5';
+            case '^': return '6';
+            case '&': return '7';
+            case '*': return '8';
+            case '(': return '9';
+            case ')': return '0';
+            default: return -1;
+        }
+    }
+
+    /** 该字符在实体键盘上是否需要 Shift（大写字母与上档符号） */
+    public static boolean needsShiftForChar(char c) {
+        if (c >= 'A' && c <= 'Z') return true;
+        return "!@#$%^&*()_+{}|:\"<>?~".indexOf(c) >= 0;
     }
 
     private boolean canDeleteText() {
@@ -531,10 +655,17 @@ public class TouchCharInput extends androidx.appcompat.widget.AppCompatEditText 
 
         int addedEnd = current.length() - suffix;
         mSyncedText = current;
+        // 整段新增里混有换行说明是粘贴：跳过换行整段发完，
+        // 不能中途回车把聊天框关掉、让后半段变成游戏按键。
+        // 只有单独一个换行字符才视为回车键。
+        boolean singleNewline = addedEnd - prefix == 1
+                && (current.charAt(prefix) == '\n' || current.charAt(prefix) == '\r');
         for (int i = prefix; i < addedEnd; i++) {
             char c = current.charAt(i);
             if (c == '\n' || c == '\r') {
-                dispatchEnter();
+                if (singleNewline) {
+                    dispatchEnter();
+                }
             } else {
                 listener.onSend(c);
             }

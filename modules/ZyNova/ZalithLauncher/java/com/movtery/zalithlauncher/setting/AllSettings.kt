@@ -878,6 +878,9 @@ object AllSettings : SettingsRegistry() {
     /** 同意时的「系统语言|时区」签名（变化后要求重新同意）*/
     val onboardingLocaleSignature = stringSetting("onboardingLocaleSignature", "")
 
+    /** 高级测试与外部认证免责声明是否已同意（只看一次，同意后直接进选择页） */
+    val advancedAuthDisclaimerAccepted = boolSetting("advancedAuthDisclaimerAccepted", false)
+
     /** 是否已经问过「把游戏数据迁移到公共目录」（只问一次，避免每次启动都弹） */
     val gameDirMigrationAsked = boolSetting("gameDirMigrationAsked", false)
 
@@ -1118,6 +1121,15 @@ object AllSettings : SettingsRegistry() {
     /**
      * 在游戏菜单悬浮窗上显示帧率
      */
+    /**
+     * Discord 游戏状态（实验性）：玩游戏时在 Discord 显示
+     * 「Playing ZyNova Launcher」。默认开，可关；没装 Discord 自动跳过。
+     */
+    val discordPresenceEnabled = boolSetting("discordPresenceEnabled", true)
+
+    /** Discord 状态里是否显示服务器地址。默认关，保护隐私。 */
+    val discordPresenceShowServer = boolSetting("discordPresenceShowServer", false)
+
     val showFPS = boolSetting("showFPS", true)
 
     /**
@@ -1277,4 +1289,20 @@ object AllSettings : SettingsRegistry() {
      * 搜索光影的初始搜索平台
      */
     val searchShadersPlatform = enumSetting("searchShadersPlatform", SearchPlatform.ALL)
+
+    // ── 低配一键模式 ─────────────────────────────────────────────
+    /**
+     * 低配一键模式开关（设置 → 游戏设置）。
+     *
+     * 开 / 关都必须走 [LowSpecMode.setEnabled]：开启先快照原设置再套
+     * 轻量预设，关闭按快照恢复（开启期间用户改过的项不覆盖）。
+     * 不要直接 save 这个值，否则快照与实际设置会脱节。
+     */
+    val lowSpecMode = boolSetting("lowSpecMode", false)
+
+    /**
+     * 低配模式开启前的原设置快照（[LowSpecMode.Snapshot] 单行编码）。
+     * 未开启时为空字符串。
+     */
+    val lowSpecSnapshot = stringSetting("lowSpecSnapshot", "")
 }

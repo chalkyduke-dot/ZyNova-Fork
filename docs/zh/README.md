@@ -103,6 +103,7 @@ English: [docs/en/README.md](https://github.com/zzy89216-gif/ZyNova/blob/main/do
 | [陶瓦联机（P2P）](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/terracotta.md) |
 | [PCL 联机（实验性）](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/pcl.md) |
 | [红石联机（实验性）](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/hongshi.md) |
+| [Discord 游戏状态（实验性）](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/discord-presence.md) |
 
 ### 下载与网络
 
@@ -172,6 +173,7 @@ English: [docs/en/README.md](https://github.com/zzy89216-gif/ZyNova/blob/main/do
 | [已知问题 / 限制](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/known-issues.md) |
 | [名词表](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/glossary.md) |
 | [开源许可与第三方声明](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/licenses.md) |
+| [ZyNova 前端 UI 规矩](https://github.com/zzy89216-gif/ZyNova/blob/main/docs/zh/ui-rules.md) |
 
 ## 维护约定（给下一个接手的人 / AI）
 

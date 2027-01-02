@@ -1,6 +1,69 @@
-// 数据来源：GitHub Releases（2026-12-26 更新至 28.9.0（正式版））。改版本时同步更新。
+// 数据来源：GitHub Releases。当前正式版 28.9.9，主下载（LATEST=stable）为 28.9.9 通用包。
 export type Release = { version: string; channel: 'stable' | 'pre'; date: string; notes: string[]; url: string }
 export const RELEASES: Release[] = [
+  {
+    version: "28.9.10",
+    channel: "pre",
+    date: "2027-01-02",
+    notes: ["测试版（预发布，未真机验证）：崩溃兜底换渲染器、一键诊断包、整合包医生导入前体检、服务器雷达批量 ping 排序、低配一键模式、报错说人话本地词典、正版登录优先。", "修复输入法在自定义文本框打不进字与粘贴、插件版 MobileGlues 绕过 26.3 黑屏拦截、导入整合包卡下载界面。Simple Voice Chat 安卓适配（实验性）：自编安卓原生库，降噪与自动增益可用，MP3 录音库已自编，需第三方音频垫片。工坊官方示范插件只有源码模板、未上架，工坊仍为 0 条。", "正式版仍为 28.9.9，官网主下载仍是 28.9.9 通用包，本测试版只在 Release 资产。"],
+    url: "https://github.com/zzy89216-gif/ZyNova/releases/tag/v28.9.10",
+  },
+  {
+    version: "28.9.9",
+    channel: "stable",
+    date: "2027-01-01",
+    notes: ["正式版：Discord 游戏状态（实验性）转正——主界面显示「正在 ZyNova Launcher 发呆」，玩游戏显示「正在玩 ZyNova Launcher」、Minecraft 版本与时长，按钮跳官网与 GitHub（自己资料页看不到按钮是 Discord 规则，别人看能看到），服务器地址默认不显示；手机需装 Discord 并登录，没装自动跳过。", "修复退出游戏回主界面发呆状态不显示（状态只归主进程管，游戏进程退出不清状态）；状态卡图标改官网图标图片地址，不依赖后台上传。应用内公告现为欢迎使用 ZyNova Launcher（赞助支持按钮保留）。", "升级影响：设置、账号、版本与渲染器配置保留，覆盖安装。官网主下载切换为 28.9.9 通用包，分架构包在 Release 资产。"],
+    url: "https://github.com/zzy89216-gif/ZyNova/releases/tag/v28.9.9",
+  },
+  {
+    version: "28.9.8",
+    channel: "pre",
+    date: "2027-01-01",
+    notes: ["测试版（预发布，未真机验证）：修复主界面发呆状态不显示——发呆改用 Playing 类型、文案放详情行，退出游戏回发呆不再被清除；状态卡大图资产名 logo 需维护者在 Discord 后台 Art Assets 上传后显示。正式版仍为 28.9.5，官网主下载仍是 28.9.5 通用包。"],
+    url: "https://github.com/zzy89216-gif/ZyNova/releases/tag/v28.9.8",
+  },
+  {
+    version: "28.9.7",
+    channel: "pre",
+    date: "2027-01-01",
+    notes: ["测试版（预发布，未真机验证）：修复 28.9.6 Discord 状态未初始化崩溃；状态分两档——主界面/其他界面显示「正在 ZyNova Launcher 发呆」，玩游戏显示 Playing ZyNova Launcher、Minecraft 版本与时长，退出回发呆、关应用清除。正式版仍为 28.9.5，官网主下载仍是 28.9.5 通用包。"],
+    url: "https://github.com/zzy89216-gif/ZyNova/releases/tag/v28.9.7",
+  },
+  {
+    version: "28.9.6",
+    channel: "pre",
+    date: "2027-01-01",
+    notes: ["测试版（预发布，未真机验证）：新增 Discord 游戏状态（实验性）——玩游戏时 Discord 显示 Playing ZyNova Launcher、Minecraft 版本与时长，按钮跳官网与 GitHub，服务器地址默认不显示；手机需装 Discord 并登录。应用内公告换 Minecraft2Shell 资源包漏洞安全提醒。正式版仍为 28.9.5，官网主下载仍是 28.9.5 通用包。"],
+    url: "https://github.com/zzy89216-gif/ZyNova/releases/tag/v28.9.6",
+  },
+  {
+    version: "28.9.5",
+    channel: "stable",
+    date: "2027-01-01",
+    notes: ["正式版：28.9.1–28.9.4 测试版内容转正。界面回退定版：按钮摆放与选项呈现恢复之前、只保留改短的说明文字；卡片不透明度恢复跟随背景不透明度设置；卡片间距收紧。", "自上一正式版 28.9.0 以来：AI 思考过程默认收起、公告点空白关闭、最近游玩与全部世界含服务器混排、BBSMC 资源接入、收藏多选安装、游戏内输入法与触摸偏移修复、MobileGlues 2.0.1.1 叠加缓冲对齐修复、上游服务器 ping 重做、新增颜色主题预设。", "升级影响：设置、账号、版本与渲染器配置保留，覆盖安装。官网主下载切换为 28.9.5 通用包，分架构包在 Release 资产。插件入口卡片级、工坊 0 条，Starling 不内置。"],
+    url: "https://github.com/zzy89216-gif/ZyNova/releases/tag/v28.9.5",
+  },
+  {
+    version: "28.9.4",
+    channel: "pre",
+    date: "2027-01-01",
+    notes: ["测试版（预发布，未真机全量验证）：界面回退定版，按钮摆放与选项呈现恢复之前、只保留改短的说明文字；卡片不透明度恢复跟随背景不透明度设置（去掉 94% 强制下限）；卡片组间距收紧。正式版仍为 28.9.0，官网主下载仍是 28.9.0 通用包。"],
+    url: "https://github.com/zzy89216-gif/ZyNova/releases/tag/v28.9.4",
+  },
+  {
+    version: "28.9.3",
+    channel: "pre",
+    date: "2026-12-31",
+    notes: ["测试版（预发布，未真机全量验证）：修复 BBSMC 网盘包跳转与直链校验、全部世界与最近游玩按最近时间混排含服务器、卡片透明度统一、下载与版本页界面简洁化、新增中性颜色主题预设。正式版仍为 28.9.0，官网主下载仍是 28.9.0 通用包。"],
+    url: "https://github.com/zzy89216-gif/ZyNova/releases/tag/v28.9.3",
+  },
+  {
+    version: "28.9.2",
+    channel: "pre",
+    date: "2026-12-31",
+    notes: ["测试版（预发布，未真机全量验证）：BBSMC 资源接入、游戏内输入法与触摸偏移修复、全部世界包含服务器、收藏多选安装、MobileGlues 2.0.1.1 叠加缓冲对齐修复、上游服务器 ping 重做、设置类页面 UI 简洁化。正式版仍为 28.9.0，官网主下载仍是 28.9.0 通用包，主下载不切换。插件工坊当前 0 条，Starling 不内置。"],
+    url: "https://github.com/zzy89216-gif/ZyNova/releases/tag/v28.9.2",
+  },
   {
     version: "28.9.1",
     channel: "pre",

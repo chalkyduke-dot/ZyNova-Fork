@@ -81,6 +81,7 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.nonInteractiveScrollbar
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -101,12 +102,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.ViewModel
@@ -121,14 +120,17 @@ import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.context.COPY_LABEL_SERVER_IP
 import com.movtery.zalithlauncher.game.version.installed.Version
 import com.movtery.zalithlauncher.game.version.multiplayer.AllServers
+import com.movtery.zalithlauncher.game.home.ServerLastPlayedStore
+import com.movtery.zalithlauncher.game.version.multiplayer.RadarEntry
 import com.movtery.zalithlauncher.game.version.multiplayer.ServerData
+import com.movtery.zalithlauncher.game.version.multiplayer.ServerRadar
+import com.movtery.zalithlauncher.game.version.multiplayer.ServerSortMode
 import com.movtery.zalithlauncher.game.version.multiplayer.description.ComponentDescription
 import com.movtery.zalithlauncher.game.version.multiplayer.description.ComponentDescriptionRoot
 import com.movtery.zalithlauncher.game.version.multiplayer.description.ServerDescription
 import com.movtery.zalithlauncher.game.version.multiplayer.description.StringDescription
 import com.movtery.zalithlauncher.ui.base.BaseScreen
 import com.movtery.zalithlauncher.ui.components.CardTitleLayout
-import com.movtery.zalithlauncher.ui.components.GlassSurface
 import com.movtery.zalithlauncher.ui.components.EdgeDirection
 import com.movtery.zalithlauncher.ui.components.IconTextButton
 import com.movtery.zalithlauncher.ui.components.ImePanContainer
@@ -166,6 +168,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -191,7 +195,8 @@ private sealed interface ServerDataOperation {
 
 private class ServerListViewModel(
     val gamePath: File,
-    val serverData: File
+    val serverData: File,
+    val versionName: String
 ) : ViewModel() {
     var operation by mutableStateOf<ServerListOperation>(ServerListOperation.Loading)
 
@@ -204,6 +209,18 @@ private class ServerListViewModel(
      * 搜索服务器的名称
      */
     var searchName by mutableStateOf("")
+
+    /** 服务器雷达排序模式 */
+    var sortMode by mutableStateOf(ServerSortMode.DEFAULT)
+        private set
+
+    fun changeSortMode(mode: ServerSortMode) {
+        sortMode = mode
+        filterServers()
+    }
+
+    /** 批量 ping 并发闸：整排一起探，但同时最多这么多台 */
+    private val pingSemaphore = Semaphore(ServerRadar.BATCH_CONCURRENCY)
 
     /**
      * 所有正在加载中的服务器
@@ -354,9 +371,35 @@ private class ServerListViewModel(
     }
 
     private fun filteredServers(): List<ServerData> {
-        return allServers.serverList.filter { server ->
+        val filtered = allServers.serverList.filter { server ->
             server.name.contains(searchName)
         }
+        if (sortMode == ServerSortMode.DEFAULT) return filtered
+        val entries = filtered.map { server ->
+            val loaded = (server.operation as? ServerData.Operation.Loaded)?.result
+            RadarEntry(
+                item = server,
+                name = server.name,
+                address = server.originIp,
+                reachable = when (server.operation) {
+                    is ServerData.Operation.Loaded -> true
+                    is ServerData.Operation.Failed -> false
+                    is ServerData.Operation.Loading -> null
+                },
+                pingMs = loaded?.pingMs,
+                onlinePlayers = loaded?.status?.players?.online,
+                maxPlayers = loaded?.status?.players?.max,
+                versionName = loaded?.status?.version?.name,
+                lastPlayedMillis = ServerLastPlayedStore
+                    .lastJoinedMillis(versionName, server.originIp)
+            )
+        }
+        return ServerRadar.sort(entries, sortMode).map { it.item }
+    }
+
+    /** 服务器雷达批量刷新：整排一起 ping，单台 6 秒超时不拖整排 */
+    fun refreshAllServers() {
+        allServers.serverList.forEach { loadServer(it, true) }
     }
 
     /**
@@ -386,12 +429,16 @@ private class ServerListViewModel(
         if (server in allLoadingServer) return
 
         allLoadingServer[server] = viewModelScope.launch {
-            server.load { reason ->
-                saveServers(
-                    reason = reason,
-                    reload = false
-                )
+            pingSemaphore.withPermit {
+                server.load(timeoutMillis = ServerRadar.BATCH_TIMEOUT_MS) { reason ->
+                    saveServers(
+                        reason = reason,
+                        reload = false
+                    )
+                }
             }
+            //ping 结果回来后按当前排序重排（延迟/人数模式下顺序随结果更新）
+            if (sortMode != ServerSortMode.DEFAULT) filterServers()
         }
     }
 
@@ -430,7 +477,8 @@ private fun rememberServerListViewModel(
     ) {
         ServerListViewModel(
             gamePath = gamePath,
-            serverData = serverData
+            serverData = serverData,
+            versionName = version.getVersionName()
         )
     }
 }
@@ -553,7 +601,7 @@ fun ServerListScreen(
         VersionChunkBackground(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(all = 12.dp)
+                .padding(horizontal = 16.dp, vertical = 12.dp)
                 .offset { IntOffset(x = 0, y = yOffset.roundToPx()) },
             paddingValues = PaddingValues()
         ) {
@@ -581,8 +629,11 @@ fun ServerListScreen(
                             onAddServer = {
                                 viewModel.dataOperation = ServerDataOperation.AddServer
                             },
+                            sortMode = viewModel.sortMode,
+                            onSortModeChange = { viewModel.changeSortMode(it) },
                             refreshServers = {
-                                viewModel.loadServer()
+                                //服务器雷达：整排批量 ping，不重读列表
+                                viewModel.refreshAllServers()
                             }
                         )
 
@@ -617,6 +668,8 @@ private fun ServerListHeader(
     searchName: String,
     onSearchNameChange: (String) -> Unit,
     onAddServer: () -> Unit,
+    sortMode: ServerSortMode,
+    onSortModeChange: (ServerSortMode) -> Unit,
     refreshServers: () -> Unit,
     modifier: Modifier = Modifier,
     inputFieldColor: Color = itemColor(),
@@ -639,7 +692,7 @@ private fun ServerListHeader(
                     hint = {
                         Text(
                             text = stringResource(R.string.generic_search),
-                            style = TextStyle(color = LocalContentColor.current).copy(fontSize = 12.sp)
+                            style = MaterialTheme.typography.bodySmall.copy(color = LocalContentColor.current)
                         )
                     },
                     color = inputFieldColor,
@@ -662,7 +715,7 @@ private fun ServerListHeader(
                         .horizontalScroll(scrollState),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Spacer(modifier = Modifier.width(6.dp))
+                    Spacer(modifier = Modifier.width(8.dp))
 
                     //添加服务器
                     IconTextButton(
@@ -670,6 +723,46 @@ private fun ServerListHeader(
                         painter = painterResource(R.drawable.ic_add),
                         text = stringResource(R.string.servers_list_add_server)
                     )
+
+                    //服务器雷达排序：延迟 / 人数 / 最近 / 名称
+                    Box {
+                        var sortExpanded by remember { mutableStateOf(false) }
+                        IconTextButton(
+                            onClick = { sortExpanded = true },
+                            painter = painterResource(R.drawable.ic_sort),
+                            text = stringResource(
+                                when (sortMode) {
+                                    ServerSortMode.DEFAULT -> R.string.servers_radar_sort_default
+                                    ServerSortMode.LATENCY -> R.string.servers_radar_sort_latency
+                                    ServerSortMode.PLAYERS -> R.string.servers_radar_sort_players
+                                    ServerSortMode.RECENT -> R.string.servers_radar_sort_recent
+                                    ServerSortMode.NAME -> R.string.servers_radar_sort_name
+                                }
+                            )
+                        )
+                        DropdownMenu(
+                            expanded = sortExpanded,
+                            shape = MaterialTheme.shapes.large,
+                            shadowElevation = 3.dp,
+                            onDismissRequest = { sortExpanded = false }
+                        ) {
+                            listOf(
+                                ServerSortMode.DEFAULT to R.string.servers_radar_sort_default,
+                                ServerSortMode.LATENCY to R.string.servers_radar_sort_latency,
+                                ServerSortMode.PLAYERS to R.string.servers_radar_sort_players,
+                                ServerSortMode.RECENT to R.string.servers_radar_sort_recent,
+                                ServerSortMode.NAME to R.string.servers_radar_sort_name
+                            ).forEach { (mode, labelRes) ->
+                                DropdownMenuItem(
+                                    text = { Text(text = stringResource(labelRes)) },
+                                    onClick = {
+                                        onSortModeChange(mode)
+                                        sortExpanded = false
+                                    }
+                                )
+                            }
+                        }
+                    }
 
                     IconButton(
                         onClick = refreshServers
@@ -771,7 +864,7 @@ private fun ServerItem(
         onLoad()
     }
 
-    GlassSurface(
+    Surface(
         modifier = modifier.graphicsLayer(scaleY = scale.value, scaleX = scale.value),
         onClick = onClick,
         shape = shape,
@@ -790,7 +883,7 @@ private fun ServerItem(
             //服务器的图标
             ServerIcon(
                 modifier = Modifier
-                    .clip(shape = RoundedCornerShape(10.dp)),
+                    .clip(shape = RoundedCornerShape(8.dp)),
                 server = item,
                 size = 64.dp,
             )
@@ -818,9 +911,10 @@ private fun ServerItem(
                             val undefined = stringResource(R.string.servers_list_undefined)
 
                             //服务器延迟显示部分
+                            val pingMs = ot.result.pingMs
                             val signalStrength = remember(ot) {
-                                val pingMs = ot.result.pingMs
-                                if (pingMs < 150L) 5
+                                if (pingMs == null) 0
+                                else if (pingMs < 150L) 5
                                 else if (pingMs < 300L) 4
                                 else if (pingMs < 600L) 3
                                 else if (pingMs < 1000L) 2
@@ -836,7 +930,11 @@ private fun ServerItem(
                                 )
                                 Text(
                                     modifier = alphaModifier,
-                                    text = "${ot.result.pingMs} ms",
+                                    text = if (pingMs != null) "$pingMs ms"
+                                    else stringResource(
+                                        R.string.servers_list_incompatible_version,
+                                        ot.result.legacy?.gameVersion ?: stringResource(R.string.servers_list_old_version)
+                                    ),
                                     style = MaterialTheme.typography.labelSmall
                                 )
                             }
@@ -844,8 +942,10 @@ private fun ServerItem(
                             //在线人数显示部分
                             val playerFull = stringResource(R.string.servers_list_players_full)
 
+                            val unknownPlayers = stringResource(R.string.servers_list_unknown_players)
                             val onlineStatus = remember(ot) {
                                 val players = ot.result.status.players
+                                    ?: return@remember unknownPlayers
 
                                 buildString {
                                     val max = players.max
@@ -875,7 +975,7 @@ private fun ServerItem(
                             //在线人数信息
                             Row(
                                 modifier = alphaModifier,
-                                horizontalArrangement = Arrangement.spacedBy(2.dp),
+                                horizontalArrangement = Arrangement.spacedBy(4.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Icon(
@@ -886,6 +986,16 @@ private fun ServerItem(
                                 Text(
                                     text = onlineStatus,
                                     style = MaterialTheme.typography.labelSmall
+                                )
+                            }
+
+                            //服务器版本（雷达：选服时先看版本对不对）
+                            ot.result.status.version?.name?.takeIf { it.isNotBlank() }?.let { versionName ->
+                                Text(
+                                    modifier = alphaModifier,
+                                    text = versionName,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    maxLines = 1
                                 )
                             }
                         }
@@ -1194,10 +1304,10 @@ private fun ServerEditDialog(
                 .fillMaxHeight(),
             contentAlignment = Alignment.Center
         ) {
-            GlassSurface(
+            Surface(
                 modifier = Modifier
-                    .padding(all = 6.dp)
-                    .heightIn(max = (maxHeight - 12.dp).coerceAtMost(rememberDialogMaxHeight()))
+                    .padding(all = 8.dp)
+                    .heightIn(max = (maxHeight - 16.dp).coerceAtMost(rememberDialogMaxHeight()))
                     .wrapContentHeight(),
                 shape = MaterialTheme.shapes.extraLarge,
                 color = cardColor(false),

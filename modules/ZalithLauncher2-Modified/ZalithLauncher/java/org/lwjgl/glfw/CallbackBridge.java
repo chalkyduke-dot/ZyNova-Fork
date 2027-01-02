@@ -11,7 +11,6 @@ import static com.movtery.zalithlauncher.bridge.ZLBridgeStatesKt.CURSOR_DISABLED
 import static com.movtery.zalithlauncher.bridge.ZLBridgeStatesKt.CURSOR_ENABLED;
 
 import android.content.ClipData;
-import android.content.ClipDescription;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.os.Handler;
@@ -234,8 +233,21 @@ public class CallbackBridge {
         nativeSendCharMods(keychar, modifiers);
         nativeSendChar(keychar);
         if (!SdlBridge.getSdlEnabled()) return;
-        SDLActivity.onNativeKeyDown(EfficientAndroidLWJGLKeycode.getAndroidKeycode(keychar));
-        SDLActivity.onNativeKeyUp(EfficientAndroidLWJGLKeycode.getAndroidKeycode(keychar));
+        try {
+            int androidKeycode = EfficientAndroidLWJGLKeycode.getAndroidKeycode(keychar);
+            if (androidKeycode != KeyEvent.KEYCODE_UNKNOWN) {
+                SDLActivity.onNativeKeyDown(androidKeycode);
+            }
+            // 与 sendKeycode 对齐：游戏只在 SDL_EVENT_TEXT_INPUT 里插入字符，
+            // 只发按键按下/抬起时 SDL 游戏内文本框打不进字。
+            if (isTextEventChar(keychar, modifiers) && SDLActivity.isSDLTextInputActive()) {
+                SDLActivity.onNativeTextInput(String.valueOf(keychar));
+            }
+            if (androidKeycode != KeyEvent.KEYCODE_UNKNOWN) {
+                SDLActivity.onNativeKeyUp(androidKeycode);
+            }
+        } catch (Throwable ignored) {
+        }
     }
 
     public static void sendKeyPress(int keyCode, int modifiers, boolean status) {
@@ -346,10 +358,25 @@ public class CallbackBridge {
                 break;
             }
             case CLIPBOARD_PASTE: {
-                ClipboardManager clipboard = getClipboardManager();
-                if (clipboard != null && clipboard.hasPrimaryClip() && clipboard.getPrimaryClipDescription().hasMimeType(ClipDescription.MIMETYPE_TEXT_PLAIN)) {
-                    result = clipboard.getPrimaryClip().getItemAt(0).getText().toString();
-                } else {
+                // 旧逻辑只认 text/plain 且直接 getText().toString()：
+                // 很多应用/输入法复制的是 text/html 或 Uri 型 ClipData，
+                // 要么被 MIME 判断挡掉、要么 getText() 为 null 抛异常
+                // 穿过 JNI，游戏里 Ctrl+V 就粘不进来。改 coerceToText
+                // 统一取文本，任何异常都回空串，不把异常留给 native 层。
+                result = "";
+                try {
+                    ClipboardManager clipboard = getClipboardManager();
+                    if (clipboard != null && clipboard.hasPrimaryClip()) {
+                        ClipData clip = clipboard.getPrimaryClip();
+                        if (clip != null && clip.getItemCount() > 0) {
+                            CharSequence text = clip.getItemAt(0)
+                                    .coerceToText(ContextsKt.getGlobalContext());
+                            if (text != null) {
+                                result = text.toString();
+                            }
+                        }
+                    }
+                } catch (Exception ignored) {
                     result = "";
                 }
                 break;
