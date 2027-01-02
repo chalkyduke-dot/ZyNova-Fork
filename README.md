@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <b>为 Android 打造的 Minecraft: Java Edition 启动器</b><br>
+  <b>让 Minecraft: Java Edition走向 Android</b><br>
   <sub>基于 ZalithLauncher2 · 非官方 · GPL-3.0 + 第七条附加条款</sub>
 </p>
 
